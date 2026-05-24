@@ -1,0 +1,157 @@
+/* AUTONOM.IA · v2.0 · Foundations
+ * Imports v1.1 tokens and adds v2.0-only extensions (cube/sketch/futurist).
+ * Total surface area: v1.1 tokens + ~20 new variables.
+ */
+
+@import url('../../v1.1/tokens.css');
+
+:root {
+  /* ─── Cube (glass + sketch) ──────────────────────── */
+  --cube-edge-stroke: 1.4px;
+  --cube-grid-stroke: 0.8px;
+  --cube-glow-light: rgba(10,10,10,0.10);
+  --cube-glow-dark:  rgba(255,255,255,0.22);
+  --cube-halo-blur:  40px;
+
+  /* Sketch / turbulence config (for feTurbulence on cube + sculptures) */
+  --sketch-base-frequency: 0.018;
+  --sketch-displacement: 1.6;
+  --sketch-rough-frequency: 0.04;
+  --sketch-rough-displacement: 3.5;
+
+  /* Slide deck specifics */
+  --slide-aspect: 16 / 9;
+  --slide-pad: 80px;
+  --slide-pad-sm: 48px;
+  --slide-h1-size: 84px;
+  --slide-h2-size: 56px;
+  --slide-body-size: 22px;
+  --slide-mono-size: 13px;
+
+  /* Command center specifics */
+  --cc-bg: #0A0A0A;
+  --cc-surface: rgba(255,255,255,0.04);
+  --cc-border: rgba(255,255,255,0.10);
+  --cc-text: #F5F3EE;
+  --cc-text-dim: rgba(255,255,255,0.55);
+  --cc-text-dimmer: rgba(255,255,255,0.30);
+  --cc-accent: #FFFFFF;
+  --cc-accent-glow: 0 0 12px rgba(255,255,255,0.30);
+
+  /* Data report specifics */
+  --report-max-width: 880px;
+  --report-prose-size: 16px;
+  --report-prose-line: 1.7;
+
+  /* Extended motion (additive) */
+  --dur-instant: 80ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Layout new */
+  --grid-bleed: 24px;
+  --max-content: 1280px;
+  --max-prose: 680px;
+}
+
+/* ─── SVG filters available globally ───────────────── */
+/* Note: filters need to live inside an <svg> tag. Components include
+ * their own <defs> with <filter> for portability. See cube.html and
+ * sculptures.html for reference implementations.
+ */
+
+/* ─── Utility classes specific to v2.0 ─────────────── */
+
+/* Cube halo backlight */
+.u-cube-halo {
+  position: relative;
+}
+.u-cube-halo::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  background: radial-gradient(circle at 50% 50%, var(--cube-glow-dark), transparent 65%);
+  filter: blur(var(--cube-halo-blur));
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Sketch text underline (hand-drawn feel) */
+.u-sketch-underline {
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--ink-40);
+}
+
+/* Hairline divider with terminal dots */
+.u-hairline-dotted {
+  position: relative;
+  border-top: 1px dashed var(--line);
+}
+.u-hairline-dotted::before,
+.u-hairline-dotted::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ink);
+  top: -3px;
+}
+.u-hairline-dotted::before { left: 0; }
+.u-hairline-dotted::after { right: 0; }
+
+/* Corner brackets (HUD) */
+.u-bracket {
+  position: relative;
+  padding: 20px;
+}
+.u-bracket::before,
+.u-bracket::after,
+.u-bracket > .u-bracket-bl,
+.u-bracket > .u-bracket-br {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink);
+}
+.u-bracket::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+.u-bracket::after { top: 0; right: 0; border-left: none; border-bottom: none; }
+.u-bracket > .u-bracket-bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+.u-bracket > .u-bracket-br { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+/* Animated float (cube hero) */
+@keyframes v2-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.u-float { animation: v2-float 6s ease-in-out infinite; }
+
+/* Glow pulse (particles, status dots) */
+@keyframes v2-glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.u-pulse { animation: v2-glow-pulse 2.4s ease-in-out infinite; }
+
+/* Stagger reveal (entrance) */
+@keyframes v2-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.u-reveal { animation: v2-reveal 0.6s var(--ease-out-expo) backwards; }
+.u-reveal-1 { animation-delay: 0ms; }
+.u-reveal-2 { animation-delay: 80ms; }
+.u-reveal-3 { animation-delay: 160ms; }
+.u-reveal-4 { animation-delay: 240ms; }
+.u-reveal-5 { animation-delay: 320ms; }
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .u-float, .u-pulse, .u-reveal {
+    animation: none !important;
+  }
+}

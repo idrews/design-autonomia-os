@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AUTONOM.IA · Design System v1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="components/Foundations.jsx"></script>
+<script type="text/babel" src="components/Components.jsx"></script>
+<script type="text/babel" src="components/Brand.jsx"></script>
+<script type="text/babel" src="components/Effects.jsx"></script>
+
+<script type="text/babel">
+
+const { DesignCanvas, DCSection, DCArtboard } = window;
+
+function CoverCard() {
+  return (
+    <div style={{ padding: 56, background: TOKENS.ink, color: TOKENS.paper, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', fontFamily: FONTS.body, position: 'relative', overflow: 'hidden', backgroundImage: GRADIENTS.inkDeep }}>
+      <div style={{ position: 'absolute', inset: 0, background: GRADIENTS.overlayRadial, pointerEvents: 'none' }} />
+      <div style={{ position: 'relative' }}>
+        <div style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: 1.8, textTransform: 'uppercase', color: TOKENS.ink20 }}>Design System · v1.1</div>
+        <div style={{ marginTop: 8, fontFamily: FONTS.mono, fontSize: 10, letterSpacing: 1.8, textTransform: 'uppercase', color: TOKENS.ink20 }}>Depth · Motion · 3D</div>
+      </div>
+      <div style={{ position: 'relative' }}>
+        <div style={{ fontFamily: FONTS.display, fontSize: 96, fontWeight: 400, lineHeight: 0.92, letterSpacing: -3.5, margin: 0, color: "rgb(240, 238, 233)", textShadow: '0 8px 32px rgba(0,0,0,0.5)' }}>
+          Autonom<span style={{ fontFamily: FONTS.mono, fontSize: 72, fontWeight: 500, color: "rgb(245, 245, 245)" }}>.IA</span>
+        </div>
+        <div style={{ marginTop: 24, fontFamily: FONTS.display, fontSize: 28, fontStyle: 'italic', color: TOKENS.ink20, lineHeight: 1.2, letterSpacing: -0.3, maxWidth: 420 }}>
+          An editorial system with depth and motion.
+        </div>
+      </div>
+      <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', fontFamily: FONTS.mono, fontSize: 10, letterSpacing: 1.5, textTransform: 'uppercase', color: TOKENS.ink20, paddingTop: 20, borderTop: `1px solid ${TOKENS.ink60}` }}>
+        <span>24 components</span>
+        <span>06 sections</span>
+        <span>Monochrome + depth</span>
+      </div>
+    </div>
+  );
+}
+
+function PrinciplesCard() {
+  return (
+    <div style={{ padding: 48, background: TOKENS.paper, color: TOKENS.ink, height: '100%', fontFamily: FONTS.body, overflow: 'auto' }}>
+      <div style={{ fontFamily: FONTS.mono, fontSize: 10, letterSpacing: 1.5, textTransform: 'uppercase', color: TOKENS.ink40, marginBottom: 8 }}>00 · Principles</div>
+      <h2 style={{ fontFamily: FONTS.display, fontSize: 44, fontWeight: 400, lineHeight: 1, margin: 0, letterSpacing: -1 }}>Five commitments.</h2>
+      <div style={{ marginTop: 32 }}>
+        {[
+          ['01', 'Editorial first', 'Typography carries the system. Layout follows reading rhythm.'],
+          ['02', 'Monochrome always', 'Contrast comes from weight, space, depth — never from hue.'],
+          ['03', 'Dark by default', 'Canvas is ink. Light surfaces are reading pauses.'],
+          ['04', 'Depth narrates hierarchy', 'Shadows imply elevation. Motion implies causality.'],
+          ['05', 'Restraint is the feature', 'One weight more, one rule less. When in doubt, remove.'],
+        ].map(([n, h, d], i, arr) =>
+          <div key={n} style={{ display: 'grid', gridTemplateColumns: '48px 1fr', gap: 20, padding: '22px 0', borderBottom: `1px solid ${TOKENS.ink10}`, alignItems: 'baseline' }}>
+            <div style={{ fontFamily: FONTS.mono, fontSize: 11, color: TOKENS.ink40 }}>{n}</div>
+            <div>
+              <div style={{ fontFamily: FONTS.display, fontSize: 26, letterSpacing: -0.5, lineHeight: 1.1 }}>{h}</div>
+              <div style={{ fontSize: 13, color: TOKENS.ink60, lineHeight: 1.55, marginTop: 6 }}>{d}</div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const W = 520, H = 720;
+  return (
+    <DesignCanvas>
+      <DCSection id="brand" title="AUTONOM.IA" subtitle="An editorial, dark-first system · v1.1 · with depth + motion">
+        <DCArtboard id="cover" label="00 · Cover" width={W} height={H}><CoverCard /></DCArtboard>
+        <DCArtboard id="principles" label="00 · Principles" width={W} height={H}><PrinciplesCard /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="colors" title="Colors" subtitle="Warm ink on warm paper">
+        <DCArtboard id="palette" label="01 · Palette" width={W} height={H}><ColorPalette /></DCArtboard>
+        <DCArtboard id="inverse" label="02 · Inverse" width={W} height={H}><ColorInverse /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="type" title="Type" subtitle="Instrument Serif · Inter · JetBrains Mono">
+        <DCArtboard id="scale" label="03 · Scale" width={W} height={H}><Typography /></DCArtboard>
+        <DCArtboard id="specimen" label="04 · Specimen" width={W} height={H}><TypeSpecimen /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="spacing" title="Spacing" subtitle="4-point system · 12-col grid">
+        <DCArtboard id="space-scale" label="05 · Scale · Radii" width={W} height={H}><SpacingScale /></DCArtboard>
+        <DCArtboard id="grid" label="06 · Grid · Breakpoints" width={W} height={H}><GridLayout /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="components" title="Components" subtitle="Ruled surfaces with hover, press, focus states">
+        <DCArtboard id="buttons" label="07 · Buttons" width={W} height={H}><Buttons /></DCArtboard>
+        <DCArtboard id="forms" label="08 · Forms" width={W} height={H}><Forms /></DCArtboard>
+        <DCArtboard id="cards" label="09 · Cards" width={W} height={H}><Cards /></DCArtboard>
+        <DCArtboard id="nav" label="10 · Navigation" width={W} height={H}><Navigation /></DCArtboard>
+        <DCArtboard id="tables" label="11 · Tables" width={W} height={H}><Tables /></DCArtboard>
+        <DCArtboard id="badges" label="12 · Badges · Tags" width={W} height={H}><Badges /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="brand-assets" title="Brand" subtitle="Logo, imagery, icons, motion, voice, behavior">
+        <DCArtboard id="logo" label="13 · Logo" width={W} height={H}><Logo /></DCArtboard>
+        <DCArtboard id="imagery" label="14 · Imagery" width={W} height={H}><Imagery /></DCArtboard>
+        <DCArtboard id="icons" label="15 · Icons" width={W} height={H}><Icons /></DCArtboard>
+        <DCArtboard id="motion" label="16 · Motion" width={W} height={H}><Motion /></DCArtboard>
+        <DCArtboard id="voice" label="17 · Voice &amp; Tone" width={W} height={H}><Voice /></DCArtboard>
+        <DCArtboard id="behavior" label="18 · Behavior" width={W} height={H}><Behavior /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="effects" title="Effects" subtitle="v1.1 — Depth, glass, motion, 3D, gradients">
+        <DCArtboard id="depth" label="19 · Depth · Shadows" width={W} height={H}><DepthScale /></DCArtboard>
+        <DCArtboard id="glass" label="20 · Glass · Frosted" width={W} height={H}><GlassMorphism /></DCArtboard>
+        <DCArtboard id="curves" label="21 · Motion · Curves" width={W} height={H}><MotionCurves /></DCArtboard>
+        <DCArtboard id="3d" label="22 · 3D · Perspective" width={W} height={H}><ThreeDTransforms /></DCArtboard>
+        <DCArtboard id="gradients" label="23 · Gradients" width={W} height={H}><GradientLibrary /></DCArtboard>
+        <DCArtboard id="interactive" label="24 · Interactive" width={W} height={H}><InteractiveShowcase /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

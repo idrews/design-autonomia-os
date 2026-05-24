@@ -1,0 +1,146 @@
+# Claude Code + Design Squad Integration
+
+This folder contains the local Claude Code configuration for the Design Squad project.
+
+## Quick Start
+
+**To activate the Design Squad agents:**
+
+1. Type `/Design` in Claude Code
+2. Design Chief will greet you and ask what you need
+3. Describe your design challenge
+4. Design Chief routes you to the right specialist
+
+## Files in This Directory
+
+- **settings.json** — Project configuration and metadata
+- **design-squad.md** — Complete agent reference guide (read this for all agent details)
+- **CLAUDE.md** — This file
+
+## How the Design Squad Works in Claude Code
+
+### Architecture
+- **Entry Point:** Design Chief (orchestrator)
+- **10 Total Agents:** 1 orchestrator + 2 Tier 0 + 3 Tier 1 + 4 Tier 2 specialists
+- **No External Dependencies:** 100% self-contained, filesystem-based
+
+### Agent Activation Process
+
+1. User types `/Design`
+2. Claude Code loads `design/agents/design-chief.md`
+3. Design Chief reads its YAML metadata and adopts its persona
+4. Design Chief greets user and awaits instructions
+5. User describes what they need
+6. Design Chief intelligently routes to the right specialist
+7. The selected specialist agent takes over
+
+### State Management
+- Agents maintain conversation context within a session
+- State is stored in agent memory, not persistent files
+- Each new `/Design` command starts fresh with Design Chief
+
+## Common Use Cases
+
+| Need | What to Say | Routed To |
+|------|-------------|-----------|
+| Create a brand | "Preciso criar uma marca" | @marty-neumeier |
+| Scale design team | "Quero escalar meu time" | @dave-malouf |
+| Price a project | "Como precificar?" | @chris-do |
+| YouTube thumbnails | "Melhorar thumbnails" | @paddy-galloway |
+| Photography setup | "Setup de iluminação" | @joe-mcnally |
+| Logo design | "Preciso de um logo" | @aaron-draplin |
+| Edit photos | "Editar/color grade" | @peter-mckinnon |
+| Design system | "Criar design system" | @brad-frost |
+| DesignOps/scaling | "Escalar operações" | @dave-malouf |
+
+## Key Concepts
+
+### Design Chief is a Router, Not an Executor
+The Design Chief never does the actual design work. It:
+- Understands your request
+- Routes to the right specialist
+- Coordinates multi-agent workflows
+- Tracks project status
+
+### Agents Load Independently
+Each agent file contains:
+- Complete persona definition
+- All frameworks and methodologies
+- Operating parameters in YAML
+- Command list
+
+When activated, an agent:
+- Reads its own markdown file
+- Adopts the persona
+- Loads supporting files (tasks, templates) only when needed
+
+### 100% Independent
+- No database required
+- No external APIs required (optional: Vercel CLI, ffmpeg, OpenAI)
+- All operations are filesystem-based
+- Safe to share with teams
+
+## Agent Reference
+
+For a complete agent reference including specialties, commands, and frameworks, read:
+→ `.claude/design-squad.md`
+
+## Directory Structure
+
+```
+design/
+├── agents/              # 10 agent definitions
+│   └── design-chief.md  # Start here
+├── tasks/               # 45+ operational tasks
+├── templates/           # Content schemas
+├── checklists/          # Quality gates
+├── data/                # Knowledge base
+├── workflows/           # Multi-agent workflows
+├── config.yaml          # System configuration
+└── README.md            # User-facing guide
+```
+
+## Development Notes
+
+### Don't Do This
+- Don't try to load multiple agents at once
+- Don't load agent files manually during activation
+- Don't modify agent YAML sections (they're auto-loaded)
+
+### Do This
+- Start with `/Design` and let Design Chief route
+- Describe your need clearly in Portuguese or English
+- Let agents load supporting files as needed
+- Use agent commands (starting with `*`) to execute tasks
+
+## Integration Status
+
+✅ **Design Squad Installed**
+- ✅ 10 agents configured
+- ✅ Design Chief as orchestrator
+- ✅ Entry point set to `/Design`
+- ✅ 45+ tasks available
+- ✅ 14 templates configured
+- ✅ 11 quality checklists active
+
+## Commands to Try
+
+Once `/Design` is active:
+
+- `*agents` — List all available specialists
+- `*route brand strategy` — Route to specific area
+- `*workflow greenfield-new` — Start multi-agent workflow
+- `*status` — Current project status
+
+Then follow agent-specific commands:
+- `*zag` (Brand Strategy)
+- `*audit {path}` (Design Systems)
+- `*logo-brief` (Logo Design)
+- `*light-plan` (Photography)
+- etc.
+
+See **design-squad.md** for the complete agent command reference.
+
+---
+
+**Version:** 3.0.0 | **Last Updated:** 2026-04-21 | **Status:** Ready to use

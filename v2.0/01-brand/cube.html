@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AUTONOM.IA · Brand · v2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../v1.1/tokens.css">
+<script>try{const t=localStorage.getItem('autonomia-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+  body{font-size:14px;line-height:1.55;min-height:100vh}
+  html[data-theme="light"] body{background:var(--paper);color:var(--ink)}
+  html[data-theme="dark"]  body{background:#000;color:var(--paper)}
+  h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-0.025em;line-height:1.05}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  .page{max-width:1120px;margin:0 auto;padding:48px}
+
+  /* topbar */
+  .topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid;padding:14px 48px;display:flex;align-items:center;gap:16px;margin:0 -48px 56px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase}
+  html[data-theme="light"] .topbar{background:rgba(245,243,238,.75);border-color:var(--line);color:var(--ink-40)}
+  html[data-theme="dark"]  .topbar{background:rgba(0,0,0,.75);border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.35)}
+  .crumb{flex:1}
+  html[data-theme="light"] .crumb b{color:var(--ink)}
+  html[data-theme="dark"]  .crumb b{color:#fff}
+  .seg{display:inline-flex;border:1px solid;border-radius:6px;padding:2px;gap:2px}
+  html[data-theme="light"] .seg{border-color:var(--line);background:var(--white)}
+  html[data-theme="dark"]  .seg{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+  .seg button{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;padding:5px 12px;border:none;background:transparent;cursor:pointer;border-radius:4px;transition:all .2s;text-transform:uppercase;font-weight:500}
+  html[data-theme="light"] .seg button{color:var(--ink-40)}
+  html[data-theme="dark"]  .seg button{color:rgba(255,255,255,.35)}
+  html[data-theme="light"] .seg button.active{background:var(--ink);color:var(--paper)}
+  html[data-theme="dark"]  .seg button.active{background:#fff;color:#000}
+
+  /* section header */
+  .sec-header{margin-bottom:32px}
+  .sec-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.4;margin-bottom:10px}
+  .sec-title{font-size:28px;line-height:1.1}
+  html[data-theme="dark"] .sec-title{color:#fff}
+
+  /* logo grid */
+  .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:64px}
+  @media(max-width:680px){.logo-grid{grid-template-columns:1fr}}
+
+  .logo-card{border-radius:16px;overflow:hidden;border:1px solid}
+  html[data-theme="light"] .logo-card{border-color:var(--line)}
+  html[data-theme="dark"]  .logo-card{border-color:rgba(255,255,255,.08)}
+
+  .logo-bg-light{background:#f5f3ee;display:flex;align-items:center;justify-content:center;padding:56px 48px;min-height:280px}
+  .logo-bg-dark {background:#000;display:flex;align-items:center;justify-content:center;padding:56px 48px;min-height:280px}
+
+  .logo-card img{max-width:100%;height:auto;max-height:160px;object-fit:contain;display:block}
+
+  .logo-meta{padding:16px 20px;border-top:1px solid}
+  html[data-theme="light"] .logo-meta{border-color:var(--line);background:var(--white)}
+  html[data-theme="dark"]  .logo-meta{border-color:rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+  .logo-meta-name{font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:2px}
+  html[data-theme="dark"] .logo-meta-name{color:#fff}
+  .logo-meta-desc{font-size:11px;opacity:.45;font-family:'JetBrains Mono',monospace}
+
+  /* usage tokens */
+  .token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:64px}
+  .token-card{border-radius:12px;border:1px solid;padding:20px}
+  html[data-theme="light"] .token-card{border-color:var(--line);background:var(--white)}
+  html[data-theme="dark"]  .token-card{border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+  .token-name{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.45;margin-bottom:6px}
+  .token-value{font-size:14px;font-weight:500}
+  html[data-theme="dark"] .token-value{color:#fff}
+
+  /* usage section */
+  .usage-block{border-radius:12px;border:1px solid;padding:24px 28px;margin-bottom:16px}
+  html[data-theme="light"] .usage-block{border-color:var(--line);background:var(--white)}
+  html[data-theme="dark"]  .usage-block{border-color:rgba(255,255,255,.07);background:rgba(255,255,255,.03)}
+  .usage-rule{font-size:13px;line-height:1.6;opacity:.75;margin-bottom:8px}
+  html[data-theme="dark"] .usage-rule{color:#e0ddd8}
+  .usage-rule:last-child{margin-bottom:0}
+  .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;border-radius:4px;letter-spacing:.08em;font-weight:500;margin-right:6px}
+  .tag-do{background:rgba(52,199,89,.12);color:#34c759}
+  .tag-dont{background:rgba(255,59,48,.12);color:#ff3b30}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="crumb mono"><b>AUTONOM.IA</b> · 01-brand · logos</div>
+    <div class="seg">
+      <button onclick="setTheme('light')" id="btn-light">Light</button>
+      <button onclick="setTheme('dark')"  id="btn-dark">Dark</button>
+    </div>
+  </div>
+
+  <!-- Logos -->
+  <div class="sec-header">
+    <div class="sec-label mono">01 — Brand</div>
+    <h1 class="sec-title">Logo Oficial</h1>
+  </div>
+
+  <div class="logo-grid">
+    <div class="logo-card">
+      <div class="logo-bg-light">
+        <img src="logo-light.png" alt="AUTONOM.IA logo — light">
+      </div>
+      <div class="logo-meta">
+        <div class="logo-meta-name">Logo Light</div>
+        <div class="logo-meta-desc mono">logo-light.png · fundo claro</div>
+      </div>
+    </div>
+    <div class="logo-card">
+      <div class="logo-bg-dark">
+        <img src="logo-dark.png" alt="AUTONOM.IA logo — dark">
+      </div>
+      <div class="logo-meta">
+        <div class="logo-meta-name">Logo Dark</div>
+        <div class="logo-meta-desc mono">logo-dark.png · fundo escuro</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tokens -->
+  <div class="sec-header">
+    <div class="sec-label mono">02 — Tokens de Marca</div>
+    <h2 class="sec-title" style="font-size:22px">Referências de uso</h2>
+  </div>
+
+  <div class="token-grid">
+    <div class="token-card">
+      <div class="token-name mono">nome oficial</div>
+      <div class="token-value">AUTONOM.IA</div>
+    </div>
+    <div class="token-card">
+      <div class="token-name mono">tipografia display</div>
+      <div class="token-value">Instrument Serif</div>
+    </div>
+    <div class="token-card">
+      <div class="token-name mono">tipografia corpo</div>
+      <div class="token-value">Inter</div>
+    </div>
+    <div class="token-card">
+      <div class="token-name mono">tipografia mono / labels</div>
+      <div class="token-value">JetBrains Mono</div>
+    </div>
+    <div class="token-card">
+      <div class="token-name mono">cor base (light)</div>
+      <div class="token-value">#f5f3ee · var(--paper)</div>
+    </div>
+    <div class="token-card">
+      <div class="token-name mono">cor base (dark)</div>
+      <div class="token-value">#000000 · puro preto</div>
+    </div>
+  </div>
+
+  <!-- Regras de uso -->
+  <div class="sec-header">
+    <div class="sec-label mono">03 — Regras de uso</div>
+    <h2 class="sec-title" style="font-size:22px">Do &amp; Don't</h2>
+  </div>
+
+  <div class="usage-block">
+    <div class="usage-rule"><span class="tag tag-do">DO</span> Usar <strong>logo-light.png</strong> em fundos claros (#f5f3ee, #fff, cinzas claros)</div>
+    <div class="usage-rule"><span class="tag tag-do">DO</span> Usar <strong>logo-dark.png</strong> em fundos escuros (#000, superfícies dark mode)</div>
+    <div class="usage-rule"><span class="tag tag-do">DO</span> Preservar o espaço de respiro — mínimo 24px em todos os lados</div>
+    <div class="usage-rule"><span class="tag tag-dont">DON'T</span> Esticar, distorcer ou alterar proporções</div>
+    <div class="usage-rule"><span class="tag tag-dont">DON'T</span> Aplicar filtros, sombras externas ou cor sobre o logo</div>
+    <div class="usage-rule"><span class="tag tag-dont">DON'T</span> Usar o nome "CMV" como marca — é o método interno, não a identidade pública</div>
+  </div>
+</div>
+
+<script>
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('autonomia-theme',t)}catch(e){}
+  document.getElementById('btn-light').className=t==='light'?'active':'';
+  document.getElementById('btn-dark').className=t==='dark'?'active':'';
+}
+(function(){
+  const t=document.documentElement.getAttribute('data-theme')||'dark';
+  document.getElementById('btn-light').className=t==='light'?'active':'';
+  document.getElementById('btn-dark').className=t==='dark'?'active':'';
+})();
+</script>
+</body>
+</html>

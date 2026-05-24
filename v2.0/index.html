@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AUTONOM.IA · Design System v2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="00-foundations/tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;background:var(--paper);color:var(--ink)}
+  body{font-size:14px;line-height:1.55;min-height:100vh;background-image:radial-gradient(circle at 15% 10%,rgba(10,10,10,0.05),transparent 50%),radial-gradient(circle at 85% 90%,rgba(10,10,10,0.04),transparent 50%)}
+  h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;margin:0;letter-spacing:-0.025em}
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit;text-decoration:none}
+
+  .page{max-width:1280px;margin:0 auto;padding:80px 48px}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:center;padding-bottom:64px;border-bottom:1px solid var(--line);margin-bottom:64px}
+  .meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.20em;text-transform:uppercase;color:var(--ink-40);margin-bottom:20px}
+  .hero h1{font-size:96px;letter-spacing:-0.045em;line-height:0.92}
+  .hero h1 em{font-style:italic;color:var(--ink-60)}
+  .hero p{font-size:18px;line-height:1.55;color:var(--ink-60);max-width:520px;margin-top:28px}
+  .hero p b{color:var(--ink);font-weight:500}
+  .hero-stamps{margin-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+  .stamp{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-flat);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-60)}
+  .stamp .dot{width:5px;height:5px;border-radius:3px;background:var(--ink);box-shadow:0 0 8px var(--ink);animation:v2-glow-pulse 2.4s infinite}
+
+  .hero-cube{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;max-width:520px;margin:0 auto}
+  .hero-cube::before{content:"";position:absolute;inset:8%;background:radial-gradient(circle at 50% 50%,rgba(10,10,10,0.12),transparent 65%);filter:blur(40px);z-index:0;pointer-events:none}
+  .hero-cube svg{width:95%;height:auto;position:relative;z-index:1;color:var(--ink)}
+
+  /* Section */
+  section{margin-bottom:80px}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-40)}
+  .sec-title{font-size:40px;letter-spacing:-0.03em;margin-top:6px}
+  .sec-title em{font-style:italic;color:var(--ink-60)}
+  .sec-desc{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink-60);max-width:680px;margin-bottom:32px}
+
+  /* Layer cards */
+  .layers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .layer{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;transition:all var(--duration-normal) var(--ease-smooth);box-shadow:var(--shadow-sm);perspective:1200px;display:grid;grid-template-columns:140px 1fr}
+  .layer:hover{transform:perspective(1200px) rotateX(0.5deg) translateY(-4px);box-shadow:var(--shadow-xl);border-color:var(--ink-20)}
+  .layer-num{background:#0A0A0A;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;overflow:hidden}
+  .layer-num::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,0.10),transparent 60%);pointer-events:none}
+  .layer-num span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.20em;color:var(--ink-40);text-transform:uppercase;position:relative}
+  .layer-num b{font-family:'Instrument Serif',serif;font-size:64px;letter-spacing:-0.04em;line-height:1;color:var(--paper);font-weight:400;position:relative;margin-top:8px}
+  .layer-body{padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .layer-body h3{font-size:24px;letter-spacing:-0.02em;line-height:1.1}
+  .layer-body p{font-size:13px;color:var(--ink-60);line-height:1.55}
+  .layer-meta{display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-40);padding-top:12px;border-top:1px dashed var(--ink-10)}
+  .layer-meta .arrow{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink);transition:transform var(--duration-normal) var(--ease-smooth)}
+  .layer:hover .layer-meta .arrow{transform:translateX(6px)}
+
+  /* Application cards */
+  .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .app-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-xl);overflow:hidden;cursor:pointer;transition:all var(--duration-normal) var(--ease-smooth);box-shadow:var(--shadow-sm)}
+  .app-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl);border-color:var(--ink-20)}
+  .app-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:0}
+  .app-preview{aspect-ratio:16/9;background:#0A0A0A;background-image:radial-gradient(circle at 30% 40%,#1c1a17,#000 75%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;border-bottom:1px solid var(--ink-10)}
+  .app-card.featured .app-preview{aspect-ratio:auto;border-bottom:none;border-right:1px solid var(--ink-10)}
+  .app-preview svg{width:60%;color:#fff;filter:drop-shadow(0 0 18px rgba(255,255,255,0.22))}
+  .app-preview .corner{position:absolute;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;color:rgba(255,255,255,0.35);text-transform:uppercase}
+  .app-preview .corner.tl{top:14px;left:16px}
+  .app-preview .corner.br{bottom:14px;right:16px}
+  .app-body{padding:28px}
+  .app-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-bottom:10px;display:inline-flex;gap:8px;align-items:center}
+  .app-tag .dot{width:5px;height:5px;border-radius:3px;background:var(--ink)}
+  .app-card h3{font-size:32px;letter-spacing:-0.025em;line-height:1.02}
+  .app-card h3 em{font-style:italic;color:var(--ink-60)}
+  .app-card p{margin-top:10px;font-size:14px;color:var(--ink-60);line-height:1.55}
+  .app-foot{margin-top:20px;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--ink-40);padding-top:14px;border-top:1px dashed var(--ink-10)}
+  .app-foot .arrow{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink);transition:transform var(--duration-normal) var(--ease-smooth)}
+  .app-card:hover .app-foot .arrow{transform:translateX(6px)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:80px}
+  .stat{padding:24px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);transition:all var(--duration-normal) var(--ease-smooth)}
+  .stat:hover{box-shadow:var(--shadow-md);transform:var(--lift-sm)}
+  .stat .n{font-family:'Instrument Serif',serif;font-size:48px;letter-spacing:-0.04em;line-height:1}
+  .stat .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-top:10px}
+
+  .links{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink-60);padding-top:32px;border-top:1px solid var(--line)}
+  .links a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .links a:hover{color:var(--ink-60)}
+
+  .foot{margin-top:80px;padding-top:32px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .foot b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div>
+      <div class="meta">Design System · v2.0 · Mai 2026</div>
+      <h1>Inteligência<br>dirigida.<br><em>Sistema completo.</em></h1>
+      <p>Extensão da v1.1 oficial — cubo de cristal como símbolo, biblioteca de esculturas isométricas, patterns técnicos, KPIs avançados e três aplicações novas: <b>slides, command center e data report</b>.</p>
+      <div class="hero-stamps">
+        <span class="stamp"><span class="dot"></span>v1.1 base</span>
+        <span class="stamp">ref-09 · ref-10 · ref-11</span>
+        <span class="stamp">14 artefatos</span>
+      </div>
+    </div>
+    <div class="hero-cube">
+      <svg viewBox="-200 -200 400 400" class="u-float" color="var(--ink)" style="overflow:visible">
+        <defs>
+          <linearGradient id="ihT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.20"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/></linearGradient>
+          <linearGradient id="ihL" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.12"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient>
+          <linearGradient id="ihR" x1="1" y1="0" x2="0" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.10"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient>
+          <filter id="ihSk"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter>
+        </defs>
+        <ellipse cx="0" cy="135" rx="100" ry="14" fill="currentColor" opacity="0.10"/>
+        <polygon points="0,-130 113,-65 0,0 -113,-65" fill="url(#ihT)"/>
+        <polygon points="-113,-65 0,0 0,130 -113,65" fill="url(#ihL)"/>
+        <polygon points="113,-65 0,0 0,130 113,65" fill="url(#ihR)"/>
+        <g stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.40" filter="url(#ihSk)">
+          <line x1="-37.7" y1="-108.3" x2="75.3" y2="-43.3"/><line x1="-75.3" y1="-86.7" x2="37.7" y2="-21.7"/>
+          <line x1="37.7" y1="-108.3" x2="-75.3" y2="-43.3"/><line x1="75.3" y1="-86.7" x2="-37.7" y2="-21.7"/>
+          <line x1="-75.3" y1="-43.3" x2="-75.3" y2="86.7"/><line x1="-37.7" y1="-21.7" x2="-37.7" y2="108.3"/>
+          <line x1="-113" y1="-21.7" x2="0" y2="43.3"/><line x1="-113" y1="21.7" x2="0" y2="86.7"/>
+          <line x1="75.3" y1="-43.3" x2="75.3" y2="86.7"/><line x1="37.7" y1="-21.7" x2="37.7" y2="108.3"/>
+          <line x1="113" y1="-21.7" x2="0" y2="43.3"/><line x1="113" y1="21.7" x2="0" y2="86.7"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.4" fill="none" filter="url(#ihSk)">
+          <polygon points="0,-130 113,-65 0,0 -113,-65"/>
+          <polygon points="-113,-65 0,0 0,130 -113,65"/>
+          <polygon points="113,-65 0,0 0,130 113,65"/>
+        </g>
+        <g fill="currentColor">
+          <circle class="u-pulse" cx="-160" cy="-30" r="1.5" opacity="0.7"/>
+          <circle class="u-pulse" cx="165" cy="-25" r="1.5" opacity="0.7"/>
+          <circle class="u-pulse" cx="-140" cy="105" r="1.5" opacity="0.7"/>
+          <circle class="u-pulse" cx="145" cy="100" r="1.5" opacity="0.7"/>
+          <circle class="u-pulse" cx="0" cy="-160" r="2" opacity="0.8"/>
+        </g>
+        <g stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 3" opacity="0.25" fill="none">
+          <line x1="-160" y1="-30" x2="-113" y2="-65"/>
+          <line x1="165" y1="-25" x2="113" y2="-65"/>
+          <line x1="-140" y1="105" x2="-113" y2="65"/>
+          <line x1="145" y1="100" x2="113" y2="65"/>
+          <line x1="0" y1="-160" x2="0" y2="-130"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="n">14</div><div class="l">Artefatos</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">Data sculptures</div></div>
+    <div class="stat"><div class="n">32</div><div class="l">Patterns</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">Aplicações novas</div></div>
+  </div>
+
+  <!-- LAYERS -->
+  <section>
+    <div class="sec-num">01 · CAMADAS</div>
+    <h2 class="sec-title">Cinco camadas <em>navegáveis.</em></h2>
+    <p class="sec-desc">A estrutura segue uma hierarquia clássica: tokens → marca → biblioteca de ícones → componentes → padrões. Tudo plugável independentemente.</p>
+    <div class="layers">
+      <a class="layer" href="01-brand/cube.html">
+        <div class="layer-num"><span>01 · Brand</span><b>★</b></div>
+        <div class="layer-body">
+          <div>
+            <h3>O cubo</h3>
+            <p>6 variantes do logo oficial — light glass, dark glass, atmospheric, sketch, telemetry, monogram. Plus 2 lockups com wordmark.</p>
+          </div>
+          <div class="layer-meta"><span>SVG · 8 variantes</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="layer" href="02-icons-library/sculptures.html">
+        <div class="layer-num"><span>02 · Icons</span><b>10</b></div>
+        <div class="layer-body">
+          <div>
+            <h3>Data sculptures</h3>
+            <p>10 ilustrações isométricas em SVG — growth bars, scatter, pie 3D, funnel, gears, network, pulse, bell curve e mais.</p>
+          </div>
+          <div class="layer-meta"><span>Ref-10 · isométricas</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="layer" href="03-components/kpi-library.html">
+        <div class="layer-num"><span>03 · Components</span><b>18</b></div>
+        <div class="layer-body">
+          <div>
+            <h3>KPI library</h3>
+            <p>4 KPI cards + 3 gauges + progress ring + big stat + ranking table + stat indicators. Light + dark.</p>
+          </div>
+          <div class="layer-meta"><span>Ref-09 · widgets</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="layer" href="04-patterns/patterns.html">
+        <div class="layer-num"><span>04 · Patterns</span><b>32</b></div>
+        <div class="layer-body">
+          <div>
+            <h3>Padrões técnicos</h3>
+            <p>12 backgrounds + 6 técnicos SVG + 8 infographic + 6 hero panels. Copy-paste, zero deps.</p>
+          </div>
+          <div class="layer-meta"><span>Ref-11 · biblioteca</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section>
+    <div class="sec-num">02 · APLICAÇÕES</div>
+    <h2 class="sec-title">Quatro <em>aplicações.</em></h2>
+    <p class="sec-desc">Quatro experiências prontas: painel operacional, slide deck para apresentações, command center ao vivo e data report editorial em PDF-ready.</p>
+
+    <div class="apps">
+
+      <!-- FEATURED · Command Center -->
+      <a class="app-card featured" href="05-applications/command-center.html">
+        <div class="app-preview" style="aspect-ratio:auto">
+          <span class="corner tl">COCKPIT · LIVE</span>
+          <svg viewBox="-200 -200 400 400">
+            <defs>
+              <linearGradient id="ccpT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.55"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.08"/></linearGradient>
+              <linearGradient id="ccpL" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.20"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/></linearGradient>
+              <linearGradient id="ccpR" x1="1" y1="0" x2="0" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.16"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.03"/></linearGradient>
+              <filter id="ccpSk"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter>
+            </defs>
+            <polygon points="0,-130 113,-65 0,0 -113,-65" fill="url(#ccpT)"/>
+            <polygon points="-113,-65 0,0 0,130 -113,65" fill="url(#ccpL)"/>
+            <polygon points="113,-65 0,0 0,130 113,65" fill="url(#ccpR)"/>
+            <g stroke="currentColor" stroke-width="1.4" fill="none" filter="url(#ccpSk)">
+              <polygon points="0,-130 113,-65 0,0 -113,-65"/>
+              <polygon points="-113,-65 0,0 0,130 -113,65"/>
+              <polygon points="113,-65 0,0 0,130 113,65"/>
+            </g>
+            <g fill="currentColor"><circle cx="-160" cy="-30" r="2"/><circle cx="165" cy="-25" r="2"/><circle cx="-140" cy="105" r="2"/><circle cx="145" cy="100" r="2"/></g>
+          </svg>
+          <span class="corner br">v2.0 · novo</span>
+        </div>
+        <div class="app-body">
+          <div class="app-tag"><span class="dot"></span>Aplicação · novo</div>
+          <h3>Command <em>Center.</em></h3>
+          <p>Cockpit operacional ao vivo — sidebar de KPIs, cubo central com telemetria, módulos satélites, feed em tempo real e barra de status sistêmica.</p>
+          <div class="app-foot"><span>Cockpit · ⌘ K · ESC</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+
+      <a class="app-card" href="05-applications/dashboard.html">
+        <div class="app-preview">
+          <span class="corner tl">PAINEL · MONO ↔ COLOR</span>
+          <svg viewBox="-90 -90 180 180" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
+            <polygon points="-70,40 -56,33 -56,55 -70,62"/><polygon points="-42,28 -28,21 -28,55 -42,62"/>
+            <polygon points="-14,14 0,7 0,55 -14,62"/><polygon points="14,-2 28,-9 28,55 14,62"/>
+            <polygon points="42,-18 56,-25 56,55 42,62"/>
+            <line x1="-78" y1="48" x2="64" y2="-32" stroke-dasharray="3 3" stroke-width="1.4"/>
+            <polyline points="58,-26 64,-32 60,-38" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div class="app-body">
+          <div class="app-tag"><span class="dot"></span>Aplicação · extensão v1.1</div>
+          <h3>Painel.</h3>
+          <p>Dashboard operacional com cubo na sidebar, KPIs estendidos, 3 módulos com esculturas e toggle Mono/Color.</p>
+          <div class="app-foot"><span>v1.1 + esculturas</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+
+      <a class="app-card" href="05-applications/slides.html">
+        <div class="app-preview">
+          <span class="corner tl">SLIDE DECK · 08</span>
+          <svg viewBox="-200 -200 400 400" style="width:55%">
+            <defs>
+              <linearGradient id="slT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.55"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.08"/></linearGradient>
+              <linearGradient id="slL" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.20"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/></linearGradient>
+            </defs>
+            <polygon points="0,-130 113,-65 0,0 -113,-65" fill="url(#slT)"/>
+            <polygon points="-113,-65 0,0 0,130 -113,65" fill="url(#slL)"/>
+            <polygon points="113,-65 0,0 0,130 113,65" fill="url(#slL)"/>
+            <g stroke="currentColor" stroke-width="1.4" fill="none">
+              <polygon points="0,-130 113,-65 0,0 -113,-65"/>
+              <polygon points="-113,-65 0,0 0,130 -113,65"/>
+              <polygon points="113,-65 0,0 0,130 113,65"/>
+            </g>
+          </svg>
+          <span class="corner br">v2.0 · novo</span>
+        </div>
+        <div class="app-body">
+          <div class="app-tag"><span class="dot"></span>Aplicação · novo</div>
+          <h3>Slides.</h3>
+          <p>Deck editorial de 8 slides: cover com cubo, big number, três princípios, chart, quote, três sculptures, fechamento. Keyboard nav.</p>
+          <div class="app-foot"><span>⌘ ⇧ T · ↔ navegar</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+
+      <a class="app-card" href="05-applications/data-report.html">
+        <div class="app-preview" style="background:var(--paper);background-image:radial-gradient(circle at 50% 40%,var(--white),var(--paper-90) 75%)">
+          <span class="corner tl" style="color:var(--ink-40)">DATA REPORT · Q1</span>
+          <svg viewBox="-160 -160 320 320" color="var(--ink)" style="width:48%">
+            <defs>
+              <linearGradient id="drT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.20"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/></linearGradient>
+              <linearGradient id="drL" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.10"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient>
+              <filter id="drSk"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter>
+            </defs>
+            <polygon points="0,-110 95.3,-55 0,0 -95.3,-55" fill="url(#drT)"/>
+            <polygon points="-95.3,-55 0,0 0,110 -95.3,55" fill="url(#drL)"/>
+            <polygon points="95.3,-55 0,0 0,110 95.3,55" fill="url(#drL)"/>
+            <g stroke="currentColor" stroke-width="1.2" fill="none" filter="url(#drSk)">
+              <polygon points="0,-110 95.3,-55 0,0 -95.3,-55"/>
+              <polygon points="-95.3,-55 0,0 0,110 -95.3,55"/>
+              <polygon points="95.3,-55 0,0 0,110 95.3,55"/>
+            </g>
+          </svg>
+          <span class="corner br" style="color:var(--ink-40)">v2.0 · novo</span>
+        </div>
+        <div class="app-body">
+          <div class="app-tag"><span class="dot"></span>Aplicação · novo</div>
+          <h3>Data Report.</h3>
+          <p>Relatório executivo editorial — capa com cubo, TOC, 5 seções com dividers, charts inline, tabela e pullquotes. Print-ready.</p>
+          <div class="app-foot"><span>Editorial · PDF-ready</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- LEGACY links -->
+  <div class="links">
+    <span>Outros artefatos:</span>
+    <a href="style-tile.html">→ Style tile (validação)</a>
+    <a href="09-references/extraction-notes.md">→ Notas de extração</a>
+    <a href="../v1.1/index.html">↩ v1.1 oficial</a>
+    <a href="README.md">→ README</a>
+    <a href="CHANGELOG.md">→ Changelog</a>
+  </div>
+
+  <div class="foot">
+    <span><b>AUTONOM.IA</b> · Design System v2.0</span>
+    <span>Extensão de v1.1 · refs 09 · 10 · 11</span>
+    <span>Mai · 2026</span>
+  </div>
+
+</div>
+</body>
+</html>

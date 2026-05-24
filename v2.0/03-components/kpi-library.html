@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<title>AUTONOM.IA · KPI Library · v2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../00-foundations/tokens.css">
+<script>try{const t=localStorage.getItem('autonomia-kpi-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  body{font-size:14px;line-height:1.55;min-height:100vh}
+  html[data-theme="light"] body{background:var(--paper);color:var(--ink)}
+  html[data-theme="dark"] body{background:#000;color:var(--paper)}
+  h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;margin:0;letter-spacing:-0.025em}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .page{max-width:1280px;margin:0 auto;padding:48px}
+  .topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid;padding:14px 48px;margin:0 -48px 48px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+  html[data-theme="light"] .topbar{background:var(--glass-light);border-bottom-color:var(--line);color:var(--ink-40)}
+  html[data-theme="dark"] .topbar{background:rgba(0,0,0,0.70);border-bottom-color:var(--ink-60);color:var(--ink-20)}
+  .topbar .crumb{flex:1}
+  .topbar b{font-weight:500}
+  html[data-theme="light"] .topbar b{color:var(--ink)}
+  html[data-theme="dark"] .topbar b{color:var(--paper)}
+  .seg{display:inline-flex;border:1px solid;border-radius:6px;padding:2px;gap:2px}
+  html[data-theme="light"] .seg{border-color:var(--line);background:var(--white)}
+  html[data-theme="dark"] .seg{border-color:var(--ink-60);background:var(--ink-90)}
+  .seg button{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;padding:5px 12px;border:none;background:transparent;cursor:pointer;border-radius:4px;transition:all var(--duration-normal) var(--ease-smooth);text-transform:uppercase;font-weight:500}
+  html[data-theme="light"] .seg button{color:var(--ink-40)}
+  html[data-theme="dark"] .seg button{color:var(--ink-20)}
+  .seg button.on{background:var(--ink);color:var(--paper)}
+  html[data-theme="dark"] .seg button.on{background:var(--paper);color:var(--ink)}
+  .hero{padding-bottom:48px;border-bottom:1px solid;margin-bottom:48px}
+  html[data-theme="light"] .hero{border-bottom-color:var(--line)}
+  html[data-theme="dark"] .hero{border-bottom-color:var(--ink-60)}
+  .hero .meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.20em;text-transform:uppercase;color:var(--ink-40);margin-bottom:16px}
+  .hero h1{font-size:64px;letter-spacing:-0.04em}
+  .hero h1 em{font-style:italic}
+  html[data-theme="light"] .hero h1 em{color:var(--ink-60)}
+  html[data-theme="dark"] .hero h1 em{color:var(--ink-40)}
+  .hero p{font-size:16px;line-height:1.6;max-width:680px;margin-top:20px}
+  html[data-theme="light"] .hero p{color:var(--ink-60)}
+  html[data-theme="dark"] .hero p{color:var(--ink-20)}
+  .hero p b{font-weight:500}
+  html[data-theme="light"] .hero p b{color:var(--ink)}
+  html[data-theme="dark"] .hero p b{color:var(--paper)}
+  section{padding:48px 0;border-bottom:1px solid}
+  section:last-of-type{border-bottom:none}
+  html[data-theme="light"] section{border-bottom-color:var(--line)}
+  html[data-theme="dark"] section{border-bottom-color:var(--ink-60)}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.20em;text-transform:uppercase;color:var(--ink-40)}
+  .sec-title{font-size:36px;letter-spacing:-0.03em;margin-top:8px}
+  .sec-title em{font-style:italic}
+  html[data-theme="light"] .sec-title em{color:var(--ink-60)}
+  html[data-theme="dark"] .sec-title em{color:var(--ink-40)}
+  .sec-desc{margin-top:12px;font-size:14px;line-height:1.6;max-width:680px;margin-bottom:32px}
+  html[data-theme="light"] .sec-desc{color:var(--ink-60)}
+  html[data-theme="dark"] .sec-desc{color:var(--ink-20)}
+
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+  .card{border-radius:var(--radius-lg);padding:24px;transition:all var(--duration-normal) var(--ease-smooth);border:1px solid;position:relative}
+  html[data-theme="light"] .card{background:var(--white);border-color:var(--line);box-shadow:var(--shadow-sm)}
+  html[data-theme="dark"] .card{background:var(--ink-90);border-color:var(--ink-60);box-shadow:var(--shadow-inv-md)}
+  .card:hover{transform:var(--lift-sm);box-shadow:var(--shadow-lg)}
+  html[data-theme="dark"] .card:hover{box-shadow:var(--shadow-inv-lg)}
+
+  .kpi-row{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);display:flex;justify-content:space-between;margin-bottom:12px}
+  .delta{color:var(--ink);border:1px solid var(--ink);padding:1px 6px;border-radius:2px;font-size:9px;letter-spacing:0.10em}
+  html[data-theme="dark"] .delta{color:var(--paper);border-color:var(--paper)}
+  .delta.down{color:var(--ink-40);border-color:var(--ink-20)}
+  .v{font-family:'Instrument Serif',serif;font-size:42px;font-weight:400;letter-spacing:-0.035em;line-height:1;margin-bottom:8px}
+  .v .u{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-40);margin-left:4px;font-weight:500;letter-spacing:0}
+  .sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.10em;color:var(--ink-40);text-transform:uppercase}
+  .spark{width:100%;height:36px;margin-top:14px;display:block;color:currentColor;filter:drop-shadow(0 1px 2px rgba(10,10,10,0.10))}
+  html[data-theme="dark"] .spark{filter:drop-shadow(0 1px 6px rgba(255,255,255,0.15))}
+
+  .gauge-card{padding:20px;text-align:center}
+  .gauge-card .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-bottom:12px;display:block}
+  .gauge-svg{width:100%;height:auto;max-width:200px;margin:0 auto;display:block;color:currentColor}
+  .gauge-foot{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-40);margin-top:6px}
+
+  .ring-card{padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .ring-svg{width:160px;height:160px;color:currentColor}
+
+  .big-stat .display{font-family:'Instrument Serif',serif;font-size:72px;font-weight:400;letter-spacing:-0.04em;line-height:1;margin:14px 0}
+  .big-stat .display .u{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink-40);letter-spacing:0;font-weight:500}
+  .big-stat .ksub{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;border-top:1px dashed;margin-top:8px}
+  html[data-theme="light"] .big-stat .ksub{border-top-color:var(--ink-10)}
+  html[data-theme="dark"] .big-stat .ksub{border-top-color:var(--ink-60)}
+  .big-stat .ksub div b{font-family:'Instrument Serif',serif;font-size:24px;display:block;letter-spacing:-0.02em}
+  .big-stat .ksub div span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-40)}
+
+  .mt{padding:0;overflow:hidden}
+  .mt-head{padding:16px 20px;background:var(--paper-90);border-bottom:1px solid;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase}
+  html[data-theme="light"] .mt-head{background:var(--paper-90);border-bottom-color:var(--line);color:var(--ink-60)}
+  html[data-theme="dark"] .mt-head{background:var(--ink-80);border-bottom-color:var(--ink-60);color:var(--ink-20)}
+  .mt-head b{color:var(--ink);font-family:'Instrument Serif',serif;font-size:18px;letter-spacing:-0.02em;font-weight:400;text-transform:none}
+  html[data-theme="dark"] .mt-head b{color:var(--paper)}
+  .mt-row{padding:11px 20px;border-bottom:1px solid;display:grid;grid-template-columns:24px 1fr auto auto;gap:12px;align-items:center;font-size:13px;transition:background var(--duration-fast) var(--ease-smooth)}
+  html[data-theme="light"] .mt-row{border-bottom-color:var(--ink-10)}
+  html[data-theme="dark"] .mt-row{border-bottom-color:var(--ink-80)}
+  html[data-theme="light"] .mt-row:hover{background:var(--paper-90)}
+  html[data-theme="dark"] .mt-row:hover{background:var(--ink-80)}
+  .mt-row:last-child{border-bottom:none}
+  .mt-rank{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-40)}
+  .mt-name{font-weight:500}
+  .mt-name small{display:block;font-size:11px;color:var(--ink-40);font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;margin-top:1px;font-weight:400}
+  .mt-bar{width:60px;height:4px;background:var(--paper-90);border-radius:2px;overflow:hidden}
+  html[data-theme="dark"] .mt-bar{background:var(--ink-60)}
+  .mt-bar i{display:block;height:100%;background:linear-gradient(90deg, currentColor 0%, color-mix(in srgb, currentColor 60%, transparent) 50%, currentColor 100%);border-radius:2px;box-shadow:0 0 6px color-mix(in srgb, currentColor 40%, transparent)}
+  .mt-val{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;min-width:48px;text-align:right}
+
+  .stat-row{padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .stat-row > div{padding:24px;border-right:1px solid;text-align:left}
+  html[data-theme="light"] .stat-row > div{border-right-color:var(--ink-10)}
+  html[data-theme="dark"] .stat-row > div{border-right-color:var(--ink-60)}
+  .stat-row > div:last-child{border-right:none}
+  .stat-row .n{font-family:'Instrument Serif',serif;font-size:36px;letter-spacing:-0.03em;line-height:1}
+  .stat-row .n .u{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-40);margin-left:3px;letter-spacing:0}
+  .stat-row .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-top:8px}
+
+  .foot{margin-top:48px;padding-top:32px;border-top:1px solid;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  html[data-theme="light"] .foot{border-top-color:var(--line);color:var(--ink-40)}
+  html[data-theme="dark"] .foot{border-top-color:var(--ink-60);color:var(--ink-40)}
+  .foot b{font-weight:500}
+  html[data-theme="light"] .foot b{color:var(--ink)}
+  html[data-theme="dark"] .foot b{color:var(--paper)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="crumb"><b>AUTONOM.IA</b> · v2.0 · 03-components · KPI Library</div>
+    <div class="seg" id="theme-toggle">
+      <button data-theme="light" class="on">Light</button>
+      <button data-theme="dark">Dark</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="meta">ref-09 · 18 componentes de dados · light + dark</div>
+    <h1>Métricas, KPIs e <em>indicadores.</em></h1>
+    <p>Biblioteca extraída do ref-09. <b>4 KPI cards</b> · <b>3 gauges</b> · <b>1 progress ring</b> · <b>1 big stat</b> · <b>1 ranking table</b> · <b>1 stat indicators row</b> + variações. Use em dashboards, relatórios, slides.</p>
+  </div>
+
+  <section>
+    <div class="sec-num">A · KPI cards</div>
+    <h2 class="sec-title">4 KPIs com <em>sparkline.</em></h2>
+    <p class="sec-desc">Padrão clássico: label + valor + trend + sparkline. Esta unidade carrega ~40% das exibições de dado de toda a plataforma.</p>
+    <div class="grid-4">
+      <div class="card">
+        <div class="kpi-row"><span>Receita total</span><span class="delta">↑ 14,2%</span></div>
+        <div class="v">R$ 8,74<span class="u">M</span></div>
+        <div class="sub">MTD · BRL</div>
+        <svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="kA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.28"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+            <linearGradient id="kShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.55"/><stop offset="50%" stop-color="currentColor" stop-opacity="1"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.55"/></linearGradient>
+          </defs>
+          <path d="M0,28 L20,26 L40,28 L60,20 L80,22 L100,16 L120,12 L140,14 L160,8 L180,10 L200,4 L200,36 L0,36 Z" fill="url(#kA)"/>
+          <path d="M0,28 L20,26 L40,28 L60,20 L80,22 L100,16 L120,12 L140,14 L160,8 L180,10 L200,4" fill="none" stroke="url(#kShine)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card">
+        <div class="kpi-row"><span>Usuários ativos</span><span class="delta">↑ 8,3%</span></div>
+        <div class="v">12.842</div>
+        <div class="sub">único · 30 dias</div>
+        <svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none">
+          <path d="M0,28 L20,26 L40,24 L60,26 L80,22 L100,20 L120,18 L140,16 L160,14 L180,12 L200,8 L200,36 L0,36 Z" fill="url(#kA)"/>
+          <path d="M0,28 L20,26 L40,24 L60,26 L80,22 L100,20 L120,18 L140,16 L160,14 L180,12 L200,8" fill="none" stroke="url(#kShine)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card">
+        <div class="kpi-row"><span>Conversão</span><span class="delta down">↓ 0,4pp</span></div>
+        <div class="v">3,27<span class="u">%</span></div>
+        <div class="sub">visitante → cliente</div>
+        <svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none">
+          <path d="M0,10 L20,12 L40,8 L60,14 L80,10 L100,16 L120,14 L140,18 L160,20 L180,22 L200,18 L200,36 L0,36 Z" fill="url(#kA)"/>
+          <path d="M0,10 L20,12 L40,8 L60,14 L80,10 L100,16 L120,14 L140,18 L160,20 L180,22 L200,18" fill="none" stroke="url(#kShine)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card">
+        <div class="kpi-row"><span>Ticket médio</span><span class="delta">↑ 2,1%</span></div>
+        <div class="v">R$ 678<span class="u">,32</span></div>
+        <div class="sub">por sessão</div>
+        <svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none">
+          <path d="M0,24 L20,26 L40,22 L60,18 L80,20 L100,16 L120,12 L140,14 L160,10 L180,8 L200,6 L200,36 L0,36 Z" fill="url(#kA)"/>
+          <path d="M0,24 L20,26 L40,22 L60,18 L80,20 L100,16 L120,12 L140,14 L160,10 L180,8 L200,6" fill="none" stroke="url(#kShine)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-num">B · Gauges & rings</div>
+    <h2 class="sec-title">3 gauges + <em>progress ring.</em></h2>
+    <p class="sec-desc">Indicadores radiais — semicirculares para metas/uptime/scores, ring para progresso completo.</p>
+    <div class="grid-4">
+      <div class="card gauge-card">
+        <span class="lbl">Performance</span>
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <defs>
+            <linearGradient id="gP" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.40"/><stop offset="50%" stop-color="currentColor" stop-opacity="1"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.70"/></linearGradient>
+            <filter id="gPg"><feGaussianBlur stdDeviation="1.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="var(--paper-90)" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+          <path d="M 20 110 A 80 80 0 0 1 145 38" fill="none" stroke="url(#gP)" stroke-width="14" stroke-linecap="round" filter="url(#gPg)"/>
+          <text x="100" y="100" text-anchor="middle" font-family="Instrument Serif" font-size="42" font-weight="400" fill="currentColor" letter-spacing="-1.5">72%</text>
+        </svg>
+        <div class="gauge-foot">Meta do mês</div>
+      </div>
+      <div class="card gauge-card">
+        <span class="lbl">Uptime · IA</span>
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <defs>
+            <linearGradient id="gU" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.40"/><stop offset="50%" stop-color="currentColor" stop-opacity="1"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.80"/></linearGradient>
+            <filter id="gUg"><feGaussianBlur stdDeviation="1.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="var(--paper-90)" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+          <path d="M 20 110 A 80 80 0 0 1 178 95" fill="none" stroke="url(#gU)" stroke-width="14" stroke-linecap="round" filter="url(#gUg)"/>
+          <text x="100" y="100" text-anchor="middle" font-family="Instrument Serif" font-size="36" font-weight="400" fill="currentColor" letter-spacing="-1">99,8%</text>
+        </svg>
+        <div class="gauge-foot">Últimos 30 dias</div>
+      </div>
+      <div class="card gauge-card">
+        <span class="lbl">NPS · Score</span>
+        <svg class="gauge-svg" viewBox="0 0 200 120">
+          <defs>
+            <linearGradient id="gN" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="currentColor" stop-opacity="0.40"/><stop offset="50%" stop-color="currentColor" stop-opacity="1"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.70"/></linearGradient>
+            <filter id="gNg"><feGaussianBlur stdDeviation="1.5"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M 20 110 A 80 80 0 0 1 180 110" fill="none" stroke="var(--paper-90)" stroke-width="14" stroke-linecap="round" opacity="0.5"/>
+          <path d="M 20 110 A 80 80 0 0 1 155 50" fill="none" stroke="url(#gN)" stroke-width="14" stroke-linecap="round" filter="url(#gNg)"/>
+          <text x="100" y="100" text-anchor="middle" font-family="Instrument Serif" font-size="42" font-weight="400" fill="currentColor" letter-spacing="-1.5">4,6<tspan font-family="JetBrains Mono" font-size="14" fill="var(--ink-40)">/5</tspan></text>
+        </svg>
+        <div class="gauge-foot">476 respostas</div>
+      </div>
+      <div class="card ring-card">
+        <span class="mono" style="font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-bottom:8px;display:block">Progresso · meta</span>
+        <svg class="ring-svg" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.45"/><stop offset="50%" stop-color="currentColor" stop-opacity="1"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.75"/></linearGradient>
+            <filter id="gRg"><feGaussianBlur stdDeviation="2"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle cx="80" cy="80" r="66" fill="none" stroke="var(--paper-90)" stroke-width="14" opacity="0.5"/>
+          <circle cx="80" cy="80" r="66" fill="none" stroke="url(#gR)" stroke-width="14" stroke-dasharray="299 414" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 80 80)" filter="url(#gRg)"/>
+          <text x="80" y="84" text-anchor="middle" font-family="Instrument Serif" font-size="36" font-weight="400" fill="currentColor" letter-spacing="-1">72%</text>
+          <text x="80" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="9" letter-spacing="1.5" fill="var(--ink-40)">DE 100</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-num">C · big stat + ranking</div>
+    <h2 class="sec-title">Big stat panel e <em>ranking table.</em></h2>
+    <p class="sec-desc">Headline number com subdivisões + lista compacta de performance.</p>
+    <div class="grid-2" style="grid-template-columns:5fr 7fr">
+      <div class="card big-stat">
+        <div class="kpi-row"><span>Volume processado</span><span class="delta">↑ 22,4%</span></div>
+        <div class="display">R$ 291.413<span class="u"> · BRL</span></div>
+        <div class="ksub">
+          <div><b>1.482</b><span>Transações</span></div>
+          <div><b>16,78</b><span>Tempo médio</span></div>
+          <div><b>23</b><span>Falhas</span></div>
+        </div>
+      </div>
+      <div class="card mt" style="padding:0">
+        <div class="mt-head"><span><b>Performance · top 5</b></span><span>Mai · 2026</span></div>
+        <div class="mt-row"><span class="mt-rank">01</span><span class="mt-name">R. Born <small>EnviAgora · CEO</small></span><span class="mt-bar"><i style="width:94%"></i></span><span class="mt-val">94%</span></div>
+        <div class="mt-row"><span class="mt-rank">02</span><span class="mt-name">M. Andrade <small>Sócio · advocacia</small></span><span class="mt-bar"><i style="width:88%"></i></span><span class="mt-val">88%</span></div>
+        <div class="mt-row"><span class="mt-rank">03</span><span class="mt-name">A. Quintana <small>CEO · saúde</small></span><span class="mt-bar"><i style="width:85%"></i></span><span class="mt-val">85%</span></div>
+        <div class="mt-row"><span class="mt-rank">04</span><span class="mt-name">L. Cardoso <small>CFO · indústria</small></span><span class="mt-bar"><i style="width:78%"></i></span><span class="mt-val">78%</span></div>
+        <div class="mt-row"><span class="mt-rank">05</span><span class="mt-name">J. Tavares <small>Sócio · consultoria</small></span><span class="mt-bar"><i style="width:72%"></i></span><span class="mt-val">72%</span></div>
+      </div>
+    </div>
+
+    <div class="card stat-row" style="margin-top:16px;padding:0">
+      <div><div class="n">1.482</div><div class="l">Transações · mês</div></div>
+      <div><div class="n">16,78<span class="u">s</span></div><div class="l">Tempo médio · resposta</div></div>
+      <div><div class="n">23</div><div class="l">Incidentes · resolvidos</div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span><b>v2.0</b> · 03-components · KPI Library</span>
+    <span>18 widgets · light + dark</span>
+    <span>extraído de ref-09</span>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const root=document.documentElement;const KEY='autonomia-kpi-theme';
+    const btns=document.querySelectorAll('#theme-toggle button');
+    function apply(t){root.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}btns.forEach(b=>b.classList.toggle('on',b.dataset.theme===t))}
+    const init=root.getAttribute('data-theme')||'light';apply(init);
+    btns.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.theme)));
+  })();
+</script>
+</body>
+</html>

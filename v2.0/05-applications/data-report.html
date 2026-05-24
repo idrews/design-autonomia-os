@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AUTONOM.IA · Data Report · Q1 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../00-foundations/tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;background:var(--paper);color:var(--ink)}
+  body{font-size:16px;line-height:1.7}
+  h1,h2,h3,h4{font-family:'Instrument Serif',serif;font-weight:400;margin:0;letter-spacing:-0.025em;line-height:1.05}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* Report layout — A4-feel editorial */
+  .doc{max-width:880px;margin:0 auto;padding:80px 64px 120px}
+
+  /* Cover */
+  .cover{padding-bottom:80px;border-bottom:1px solid var(--ink);margin-bottom:80px;display:grid;grid-template-columns:1fr 200px;gap:48px;align-items:start}
+  .cover-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-40);margin-bottom:32px}
+  .cover h1{font-size:88px;letter-spacing:-0.045em;line-height:0.95}
+  .cover h1 em{font-style:italic;color:var(--ink-60)}
+  .cover .sub{margin-top:32px;font-size:20px;line-height:1.5;color:var(--ink-60);font-family:'Instrument Serif',serif;font-style:italic;max-width:560px}
+  .cover-cube{position:relative}
+  .cover-cube svg{width:100%;height:auto}
+  .cover-info{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);grid-column:1/-1}
+  .cover-info > div{padding:18px 14px;border-right:1px solid var(--line)}
+  .cover-info > div:last-child{border-right:none}
+  .cover-info .lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40)}
+  .cover-info .val{font-family:'Instrument Serif',serif;font-size:24px;letter-spacing:-0.02em;margin-top:4px}
+
+  /* TOC */
+  .toc{margin-bottom:80px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+  .toc-head{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-40);margin-bottom:24px}
+  .toc-list{list-style:none;display:flex;flex-direction:column;gap:0}
+  .toc-list li{display:grid;grid-template-columns:40px 1fr 60px;gap:16px;padding:14px 0;border-bottom:1px solid var(--ink-10);align-items:baseline}
+  .toc-list .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-40);letter-spacing:0.10em}
+  .toc-list .title{font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-0.02em}
+  .toc-list .pg{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-60);text-align:right;letter-spacing:0.05em}
+
+  /* Section divider with sculpture */
+  .sec-divider{margin:80px 0 48px;padding-top:48px;border-top:1px solid var(--ink);display:grid;grid-template-columns:80px 1fr 120px;gap:24px;align-items:start}
+  .sec-divider .num{font-family:'Instrument Serif',serif;font-size:64px;line-height:0.9;letter-spacing:-0.04em;color:var(--ink-40)}
+  .sec-divider .meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.20em;text-transform:uppercase;color:var(--ink-40)}
+  .sec-divider h2{font-size:48px;letter-spacing:-0.035em;line-height:1;margin-top:8px}
+  .sec-divider h2 em{font-style:italic;color:var(--ink-60)}
+  .sec-divider .scwrap{width:120px;aspect-ratio:1/1;background:#0A0A0A;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:14px}
+  .sec-divider .scwrap svg{width:80%;color:#fff;filter:drop-shadow(0 0 12px rgba(255,255,255,0.30))}
+
+  /* Prose */
+  .prose{font-size:16px;line-height:1.75;color:var(--ink-60);max-width:680px}
+  .prose p{margin-bottom:22px}
+  .prose p b{color:var(--ink);font-weight:500}
+  .prose .dropcap::first-letter{font-family:'Instrument Serif',serif;font-size:80px;line-height:0.85;float:left;margin:6px 12px 0 0;letter-spacing:-0.04em;color:var(--ink)}
+  .prose blockquote{font-family:'Instrument Serif',serif;font-size:28px;font-style:italic;line-height:1.3;color:var(--ink);margin:36px 0;padding:24px 32px;border-left:3px solid var(--ink)}
+  .prose blockquote cite{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40);font-style:normal;margin-top:14px}
+
+  /* Pullquote */
+  .pull{margin:48px 0;padding:0;font-family:'Instrument Serif',serif;font-size:42px;font-style:italic;line-height:1.15;letter-spacing:-0.025em;color:var(--ink)}
+
+  /* Charts within report */
+  .chart-block{margin:48px 0;padding:32px;background:var(--white);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow-sm)}
+  .chart-block .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40);margin-bottom:8px}
+  .chart-block h4{font-family:'Instrument Serif',serif;font-size:24px;letter-spacing:-0.02em;margin-bottom:24px}
+  .chart-block svg{width:100%;height:auto;color:var(--ink)}
+
+  /* Stats grid */
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats-grid > div{padding:24px 18px;border-right:1px solid var(--line)}
+  .stats-grid > div:last-child{border-right:none}
+  .stats-grid .n{font-family:'Instrument Serif',serif;font-size:64px;letter-spacing:-0.04em;line-height:0.95}
+  .stats-grid .n .u{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--ink-40);letter-spacing:0;margin-left:4px}
+  .stats-grid .l{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40);margin-top:10px}
+  .stats-grid .d{font-size:13px;color:var(--ink-60);margin-top:8px;line-height:1.5}
+
+  /* Table */
+  .data-table{margin:48px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--white)}
+  .data-table .head{padding:18px 24px;background:var(--paper-90);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .data-table .head h4{font-family:'Instrument Serif',serif;font-size:20px;letter-spacing:-0.02em}
+  .data-table .head .meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40)}
+  .data-table table{width:100%;border-collapse:collapse;font-size:14px}
+  .data-table th{text-align:left;padding:12px 24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-60);font-weight:500;border-bottom:1px solid var(--line);background:var(--paper-90)}
+  .data-table td{padding:14px 24px;border-bottom:1px solid var(--ink-10)}
+  .data-table tr:last-child td{border-bottom:none}
+  .data-table tr:hover{background:var(--paper-90)}
+  .data-table .num-pos{color:var(--ink);font-family:'JetBrains Mono',monospace;font-weight:500}
+
+  /* Footer */
+  .footer{margin-top:120px;padding-top:48px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40)}
+  .footer b{color:var(--ink);font-weight:500}
+
+  /* Print */
+  @media print{
+    .doc{padding:48px 32px}
+    .chart-block{break-inside:avoid}
+    .sec-divider{break-before:page}
+  }
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- ═══ COVER ═══ -->
+  <header class="cover">
+    <div>
+      <div class="cover-meta">Data Report · Q1 · 2026 · Confidencial</div>
+      <h1>Estado do<br><em>sistema.</em></h1>
+      <p class="sub">Relatório executivo trimestral sobre operação, performance e crescimento da plataforma AUTONOM.IA — método CMV aplicado ao trimestre Jan–Mar 2026.</p>
+    </div>
+    <div class="cover-cube">
+      <svg viewBox="-160 -160 320 320" color="var(--ink)" style="filter:drop-shadow(0 12px 24px rgba(10,10,10,0.10))">
+        <defs>
+          <linearGradient id="dT" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.18"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.04"/></linearGradient>
+          <linearGradient id="dL" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.10"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient>
+          <linearGradient id="dR" x1="1" y1="0" x2="0" y2="0.5"><stop offset="0%" stop-color="currentColor" stop-opacity="0.08"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/></linearGradient>
+          <filter id="dSk"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter>
+        </defs>
+        <polygon points="0,-110 95.3,-55 0,0 -95.3,-55" fill="url(#dT)"/>
+        <polygon points="-95.3,-55 0,0 0,110 -95.3,55" fill="url(#dL)"/>
+        <polygon points="95.3,-55 0,0 0,110 95.3,55" fill="url(#dR)"/>
+        <g stroke="currentColor" stroke-width="0.6" fill="none" opacity="0.40" filter="url(#dSk)">
+          <line x1="-31.8" y1="-91.7" x2="63.5" y2="-36.7"/><line x1="-63.5" y1="-73.3" x2="31.8" y2="-18.3"/>
+          <line x1="31.8" y1="-91.7" x2="-63.5" y2="-36.7"/><line x1="63.5" y1="-73.3" x2="-31.8" y2="-18.3"/>
+          <line x1="-63.5" y1="-36.7" x2="-63.5" y2="73.3"/><line x1="-31.8" y1="-18.3" x2="-31.8" y2="91.7"/>
+          <line x1="-95.3" y1="-18.3" x2="0" y2="36.7"/><line x1="-95.3" y1="18.3" x2="0" y2="73.3"/>
+          <line x1="63.5" y1="-36.7" x2="63.5" y2="73.3"/><line x1="31.8" y1="-18.3" x2="31.8" y2="91.7"/>
+          <line x1="95.3" y1="-18.3" x2="0" y2="36.7"/><line x1="95.3" y1="18.3" x2="0" y2="73.3"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.2" fill="none" filter="url(#dSk)">
+          <polygon points="0,-110 95.3,-55 0,0 -95.3,-55"/>
+          <polygon points="-95.3,-55 0,0 0,110 -95.3,55"/>
+          <polygon points="95.3,-55 0,0 0,110 95.3,55"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cover-info">
+      <div><div class="lbl">Período</div><div class="val">Q1 · 2026</div></div>
+      <div><div class="lbl">Cliente</div><div class="val">Igor Drews</div></div>
+      <div><div class="lbl">Páginas</div><div class="val">12</div></div>
+      <div><div class="lbl">Versão</div><div class="val">v2.0</div></div>
+    </div>
+  </header>
+
+  <!-- ═══ TOC ═══ -->
+  <nav class="toc">
+    <div class="toc-head">Conteúdo · 5 seções</div>
+    <ol class="toc-list">
+      <li><span class="n">01</span><span class="title">Resumo executivo</span><span class="pg">p. 03</span></li>
+      <li><span class="n">02</span><span class="title">Performance do trimestre</span><span class="pg">p. 05</span></li>
+      <li><span class="n">03</span><span class="title">Pipeline e conversão</span><span class="pg">p. 07</span></li>
+      <li><span class="n">04</span><span class="title">Saúde operacional</span><span class="pg">p. 09</span></li>
+      <li><span class="n">05</span><span class="title">Decisões para o próximo ciclo</span><span class="pg">p. 11</span></li>
+    </ol>
+  </nav>
+
+  <!-- ═══ SEC 01 · RESUMO ═══ -->
+  <div class="sec-divider">
+    <div class="num">01</div>
+    <div>
+      <div class="meta">Q1 · 2026 · página 03</div>
+      <h2>Resumo <em>executivo.</em></h2>
+    </div>
+    <div class="scwrap">
+      <svg viewBox="-90 -90 180 180" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
+        <polygon points="-70,40 -56,33 -56,55 -70,62" fill="rgba(255,255,255,0.06)"/><polygon points="-70,40 -64,37 -64,59 -70,62"/><polygon points="-56,33 -64,37 -64,59 -56,55"/>
+        <polygon points="-42,28 -28,21 -28,55 -42,62" fill="rgba(255,255,255,0.08)"/><polygon points="-42,28 -36,25 -36,59 -42,62"/><polygon points="-28,21 -36,25 -36,59 -28,55"/>
+        <polygon points="-14,14 0,7 0,55 -14,62" fill="rgba(255,255,255,0.10)"/><polygon points="-14,14 -8,11 -8,59 -14,62"/><polygon points="0,7 -8,11 -8,59 0,55"/>
+        <polygon points="14,-2 28,-9 28,55 14,62" fill="rgba(255,255,255,0.12)"/><polygon points="14,-2 20,-5 20,59 14,62"/><polygon points="28,-9 20,-5 20,59 28,55"/>
+        <polygon points="42,-18 56,-25 56,55 42,62" fill="rgba(255,255,255,0.14)"/><polygon points="42,-18 48,-21 48,59 42,62"/><polygon points="56,-25 48,-21 48,59 56,55"/>
+        <g stroke-width="1.4"><line x1="-78" y1="48" x2="64" y2="-32" stroke-dasharray="3 3" opacity="0.6"/><polyline points="58,-26 64,-32 60,-38"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="prose dropcap">
+    <p>O primeiro trimestre de 2026 fechou com <b>R$ 8.742.391 em volume processado</b> e crescimento de 22,4% sobre o quarter anterior. A operação manteve uptime acima de 99,8% nos três meses, com zero incidentes críticos e queda contínua no tempo médio de resposta.</p>
+    <p>A taxa de conversão visitante → cliente caiu 0,4pp — atribuída ao endurecimento do filtro de qualificação no método CMV, política deliberada. O NPS subiu 8 pontos no comparativo trimestral, indicando que a redução de volume foi compensada por aumento de fit.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div>
+      <div class="n">R$ 8,74<span class="u">M</span></div>
+      <div class="l">Volume · Q1</div>
+      <div class="d">↑ 22,4% vs. Q4 2025</div>
+    </div>
+    <div>
+      <div class="n">99,8<span class="u">%</span></div>
+      <div class="l">Uptime · três meses</div>
+      <div class="d">0 incidentes críticos</div>
+    </div>
+    <div>
+      <div class="n">76<span class="u">/100</span></div>
+      <div class="l">NPS · 90 dias</div>
+      <div class="d">↑ 8pt no trimestre</div>
+    </div>
+  </div>
+
+  <blockquote>
+    A clareza não nasce do enxugamento — nasce da decisão de remover o que não decide.
+    <cite>Igor Drews · método CMV</cite>
+  </blockquote>
+
+  <!-- ═══ SEC 02 · PERFORMANCE ═══ -->
+  <div class="sec-divider">
+    <div class="num">02</div>
+    <div>
+      <div class="meta">Q1 · 2026 · página 05</div>
+      <h2>Performance <em>do trimestre.</em></h2>
+    </div>
+    <div class="scwrap">
+      <svg viewBox="-90 -90 180 180" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
+        <path d="M -75 30 Q -45 30, -30 0 Q -15 -45, 0 -45 Q 15 -45, 30 0 Q 45 30, 75 30" stroke-width="1.4"/>
+        <line x1="-75" y1="30" x2="75" y2="30" opacity="0.5" stroke-dasharray="2 3"/>
+        <g transform="translate(0 -45)"><polygon points="0,-7 7,-3.5 0,0 -7,-3.5" fill="rgba(255,255,255,0.14)"/><polygon points="-7,-3.5 0,0 0,7 -7,3.5"/><polygon points="7,-3.5 0,0 0,7 7,3.5"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>A evolução semanal de receita acompanhou um padrão regular de crescimento, com aceleração nas últimas quatro semanas do quarter. A meta projetada para Q1 era R$ 8M — superada em 9,3%.</p>
+  </div>
+
+  <div class="chart-block">
+    <div class="lbl">Receita por semana · Q1</div>
+    <h4>Curva fechou em alta</h4>
+    <svg viewBox="0 0 800 280" preserveAspectRatio="none">
+      <defs><linearGradient id="rpA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.20"/><stop offset="100%" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="currentColor" stroke-dasharray="2 4" opacity="0.20"><line x1="0" y1="50" x2="800" y2="50"/><line x1="0" y1="115" x2="800" y2="115"/><line x1="0" y1="180" x2="800" y2="180"/></g>
+      <path d="M0,200 L66,180 L133,190 L200,150 L266,140 L333,120 L400,130 L466,90 L533,100 L600,70 L666,80 L733,50 L800,40 L800,280 L0,280 Z" fill="url(#rpA)"/>
+      <path d="M0,200 L66,180 L133,190 L200,150 L266,140 L333,120 L400,130 L466,90 L533,100 L600,70 L666,80 L733,50 L800,40" fill="none" stroke="currentColor" stroke-width="2"/>
+      <g fill="white" stroke="currentColor" stroke-width="2"><circle cx="200" cy="150" r="3"/><circle cx="466" cy="90" r="3"/><circle cx="800" cy="40" r="4"/></g>
+      <g font-family="JetBrains Mono" font-size="9" fill="currentColor" opacity="0.5"><text x="0" y="270">S 01</text><text x="266" y="270">S 04</text><text x="533" y="270">S 09</text><text x="790" y="270" text-anchor="end">S 13</text></g>
+    </svg>
+  </div>
+
+  <p class="pull">+22,4% sobre o trimestre anterior — meta superada em 9,3%.</p>
+
+  <!-- ═══ SEC 03 · PIPELINE ═══ -->
+  <div class="sec-divider">
+    <div class="num">03</div>
+    <div>
+      <div class="meta">Q1 · 2026 · página 07</div>
+      <h2>Pipeline e <em>conversão.</em></h2>
+    </div>
+    <div class="scwrap">
+      <svg viewBox="-90 -90 180 180" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
+        <polygon points="-50,-40 50,-40 30,0 -30,0" fill="rgba(255,255,255,0.10)"/>
+        <polygon points="-30,0 30,0 18,30 -18,30" fill="rgba(255,255,255,0.06)"/>
+        <polygon points="-18,30 18,30 6,55 -6,55" fill="rgba(255,255,255,0.10)"/>
+        <g fill="currentColor"><circle cx="-30" cy="-55" r="1.2"/><circle cx="-10" cy="-58" r="1.2"/><circle cx="15" cy="-55" r="1.2"/><circle cx="35" cy="-58" r="1.2"/></g>
+        <circle cx="0" cy="68" r="2" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>O endurecimento do filtro de qualificação reduziu o volume de leads em 14%, mas elevou o fit médio. Clientes que entraram em Q1 apresentam <b>2,3× o ticket médio</b> dos clientes legados.</p>
+  </div>
+
+  <div class="data-table">
+    <div class="head">
+      <h4>Top 5 contas · ticket Q1</h4>
+      <span class="meta">BRL · MTD média</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Cliente</th><th>Plano</th><th>MRR</th><th>Sessões</th><th>NPS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">01</td><td>Rafael Born · EnviAgora</td><td>Anual</td><td class="num-pos">R$ 18.500</td><td class="mono">04/04</td><td class="mono">92</td></tr>
+        <tr><td class="mono">02</td><td>A. Quintana · saúde</td><td>Anual</td><td class="num-pos">R$ 16.200</td><td class="mono">04/04</td><td class="mono">95</td></tr>
+        <tr><td class="mono">03</td><td>M. Andrade · advocacia</td><td>Anual</td><td class="num-pos">R$ 12.000</td><td class="mono">02/04</td><td class="mono">88</td></tr>
+        <tr><td class="mono">04</td><td>L. Cardoso · indústria</td><td>Trimestral</td><td class="num-pos">R$ 9.800</td><td class="mono">03/04</td><td class="mono">81</td></tr>
+        <tr><td class="mono">05</td><td>J. Tavares · consultoria</td><td>Trimestral</td><td class="num-pos">R$ 8.400</td><td class="mono">02/04</td><td class="mono">74</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ SEC 04 · SAÚDE ═══ -->
+  <div class="sec-divider">
+    <div class="num">04</div>
+    <div>
+      <div class="meta">Q1 · 2026 · página 09</div>
+      <h2>Saúde <em>operacional.</em></h2>
+    </div>
+    <div class="scwrap">
+      <svg viewBox="-90 -90 180 180" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
+        <polygon points="-10,-20 10,-30 30,-20 10,-10" fill="rgba(255,255,255,0.10)"/>
+        <polygon points="-10,-20 10,-10 10,20 -10,10"/><polygon points="30,-20 10,-10 10,20 30,10"/>
+        <g stroke-width="1.4"><polyline points="-78,5 -50,5 -38,5 -32,-18 -26,30 -20,-25 -14,32 -8,5 8,5 22,5 28,-15 34,28 40,-22 46,28 52,5 78,5"/></g>
+        <g fill="currentColor"><circle cx="-78" cy="5" r="2"/><circle cx="78" cy="5" r="2"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Os seis módulos da plataforma mantiveram uptime acima de 99,2% durante o trimestre. O cache Redis foi o único componente fora da meta de 99,5% — investigação aponta para uma sequência de evictions desnecessárias, mitigação prevista para Q2.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div><div class="n">3.247</div><div class="l">Chamadas/dia · média</div><div class="d">+184 vs. Q4</div></div>
+    <div><div class="n">16,78<span class="u">s</span></div><div class="l">Tempo médio · resposta</div><div class="d">−2,4s vs. Q4</div></div>
+    <div><div class="n">23</div><div class="l">Incidentes resolvidos</div><div class="d">0 críticos</div></div>
+  </div>
+
+  <!-- ═══ SEC 05 · PRÓXIMO CICLO ═══ -->
+  <div class="sec-divider">
+    <div class="num">05</div>
+    <div>
+      <div class="meta">Q1 · 2026 · página 11</div>
+      <h2>Próximo <em>ciclo.</em></h2>
+    </div>
+    <div class="scwrap">
+      <svg viewBox="-90 -90 180 180" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none">
+        <polygon points="0,-18 18,-9 0,0 -18,-9" fill="rgba(255,255,255,0.14)"/>
+        <polygon points="-18,-9 0,0 0,18 -18,9"/><polygon points="18,-9 0,0 0,18 18,9"/>
+        <g transform="translate(-50 -45)" stroke-width="0.7"><polygon points="0,-8 8,-4 0,0 -8,-4" fill="rgba(255,255,255,0.08)"/><polygon points="-8,-4 0,0 0,8 -8,4"/><polygon points="8,-4 0,0 0,8 8,4"/></g>
+        <g transform="translate(50 -50)" stroke-width="0.7"><polygon points="0,-8 8,-4 0,0 -8,-4" fill="rgba(255,255,255,0.08)"/><polygon points="-8,-4 0,0 0,8 -8,4"/><polygon points="8,-4 0,0 0,8 8,4"/></g>
+        <g transform="translate(0 55)" stroke-width="0.7"><polygon points="0,-8 8,-4 0,0 -8,-4" fill="rgba(255,255,255,0.08)"/><polygon points="-8,-4 0,0 0,8 -8,4"/><polygon points="8,-4 0,0 0,8 8,4"/></g>
+        <g stroke-width="0.6" opacity="0.45" stroke-dasharray="2 2"><line x1="-15" y1="-9" x2="-50" y2="-45"/><line x1="15" y1="-9" x2="50" y2="-50"/><line x1="0" y1="18" x2="0" y2="55"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="prose">
+    <p>Três decisões saem deste relatório para Q2:</p>
+    <p><b>01 · Mitigar evictions do Redis.</b> Investigação fechada — esperar fix técnico até semana 6.</p>
+    <p><b>02 · Expandir filtro de qualificação para sócios.</b> O endurecimento manteve fit; estender o critério para C-levels reduz dependência de canal de indicações.</p>
+    <p><b>03 · Lançar versão pública do método CMV.</b> Conteúdo de autoridade em vídeo — meta de 20k visualizações orgânicas até o fim do quarter.</p>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <span><b>AUTONOM.IA</b> · Data Report · Q1 2026</span>
+    <span>Confidencial · uso interno</span>
+    <span>v2.0 · Mai 2026</span>
+  </div>
+
+</div>
+
+</body>
+</html>

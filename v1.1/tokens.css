@@ -1,0 +1,212 @@
+/* AUTONOM.IA Design System v1.1 — Central Token Definitions
+ * Generated from Foundations.jsx · generateTokensCSS()
+ * Single source of truth for all CSS variables.
+ *
+ * Use:  <link rel="stylesheet" href="./tokens.css">
+ *       then reference: var(--ink), var(--shadow-md), var(--ease-smooth)
+ */
+
+:root {
+  /* ─── Colors · raw scale ─────────────────────────── */
+  --ink: #0A0A0A;
+  --ink-80: #1C1A17;
+  --ink-60: #3A3632;
+  --ink-40: #6B665F;
+  --ink-20: #A8A39B;
+  --ink-10: #D6D1C7;
+  --paper: #F5F3EE;
+  --paper-90: #EDEAE3;
+  --paper-80: #E2DED5;
+  --line: #C9C3B6;
+  --white: #FFFFFF;
+  --alert: #C2453B;
+  --positive: #3A6B4F;
+  --focus-color: #2A5AAA;
+
+  /* ─── Colors · semantic aliases ───────────────────── */
+  --color-foreground: var(--ink);
+  --color-body: var(--ink-60);
+  --color-secondary: var(--ink-40);
+  --color-muted: var(--ink-20);
+  --color-divider: var(--ink-10);
+  --color-border: var(--line);
+  --color-canvas: var(--paper);
+  --color-surface: var(--paper-90);
+  --color-card: var(--white);
+
+  /* ─── Typography ─────────────────────────────────── */
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+  --type-display: 88px;
+  --type-h1: 56px;
+  --type-h2: 36px;
+  --type-h3: 22px;
+  --type-body-l: 17px;
+  --type-body: 14px;
+  --type-caption: 12px;
+  --type-label: 10px;
+
+  /* ─── Spacing · 4-point rhythm ───────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* ─── Radii ──────────────────────────────────────── */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  /* ─── Shadows · Depth (warm-tinted) ─────────────── */
+  --shadow-flat:     0 0 0 1px rgba(10, 10, 10, 0.08);
+  --shadow-sm:       0 2px 4px rgba(10, 10, 10, 0.10), 0 1px 2px rgba(10, 10, 10, 0.06);
+  --shadow-md:       0 4px 8px rgba(10, 10, 10, 0.12), 0 2px 4px rgba(10, 10, 10, 0.08);
+  --shadow-lg:       0 8px 16px rgba(10, 10, 10, 0.15), 0 4px 8px rgba(10, 10, 10, 0.10);
+  --shadow-xl:       0 16px 32px rgba(10, 10, 10, 0.18), 0 6px 12px rgba(10, 10, 10, 0.12);
+  --shadow-glow:     0 0 24px rgba(10, 10, 10, 0.20);
+  --shadow-inset-sm: inset 0 1px 2px rgba(10, 10, 10, 0.10);
+  --shadow-inset-md: inset 0 2px 4px rgba(10, 10, 10, 0.14);
+
+  /* Inverse depth (for dark surfaces) */
+  --shadow-inv-sm: 0 2px 4px rgba(0, 0, 0, 0.40), 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-inv-md: 0 4px 8px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.32);
+  --shadow-inv-lg: 0 8px 16px rgba(0, 0, 0, 0.50), 0 4px 8px rgba(0, 0, 0, 0.36);
+
+  /* ─── Glass morphism ─────────────────────────────── */
+  --glass-light: rgba(245, 243, 238, 0.72);
+  --glass-light-subtle: rgba(245, 243, 238, 0.40);
+  --glass-dark: rgba(10, 10, 10, 0.60);
+  --glass-dark-subtle: rgba(10, 10, 10, 0.30);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --glass-border-dark: 1px solid rgba(10, 10, 10, 0.10);
+  --glass-blur: blur(16px) saturate(140%);
+  --glass-blur-strong: blur(24px) saturate(160%);
+
+  /* ─── Motion · Durations ─────────────────────────── */
+  --duration-instant: 80ms;
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+  --duration-slow: 400ms;
+  --duration-glacial: 640ms;
+
+  /* ─── Motion · Easing ────────────────────────────── */
+  --ease-smooth:   cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-exit:     cubic-bezier(0.20, 0, 0.80, 0.10);
+  --ease-elastic:  cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-decel:    cubic-bezier(0.0, 0, 0.2, 1);
+  --ease-accel:    cubic-bezier(0.4, 0, 1, 1);
+
+  /* ─── 3D · Transforms ────────────────────────────── */
+  --perspective: perspective(1200px);
+  --perspective-near: perspective(800px);
+  --tilt-subtle: perspective(1200px) rotateX(1deg) rotateY(1deg);
+  --tilt-medium: perspective(1200px) rotateX(3deg) rotateY(-3deg);
+  --tilt-strong: perspective(800px) rotateX(6deg) rotateY(-6deg);
+  --lift-sm: translateY(-2px);
+  --lift-md: translateY(-4px);
+  --lift-lg: translateY(-8px);
+  --press-sm: translateY(1px) scale(0.99);
+  --press-md: translateY(0) scale(0.97);
+
+  /* ─── Gradients (monochrome) ─────────────────────── */
+  --gradient-surface-light: linear-gradient(135deg, #F5F3EE 0%, #EBE8E0 100%);
+  --gradient-surface-mid:   linear-gradient(135deg, #EDEAE3 0%, #E2DED5 100%);
+  --gradient-ink:           linear-gradient(135deg, #0A0A0A 0%, #1C1A17 100%);
+  --gradient-ink-deep:      linear-gradient(135deg, #1C1A17 0%, #3A3632 100%);
+  --gradient-overlay-top:   linear-gradient(to bottom, rgba(10,10,10,0.08), transparent);
+  --gradient-overlay-bot:   linear-gradient(to top, rgba(10,10,10,0.12), transparent);
+  --gradient-overlay-radial:radial-gradient(circle at 50% 0%, rgba(245,243,238,0.20), transparent 70%);
+  --gradient-shimmer:       linear-gradient(90deg, transparent, rgba(245,243,238,0.18), transparent);
+  --gradient-inner-highlight: linear-gradient(180deg, rgba(255,255,255,0.06), transparent 30%);
+
+  /* ─── Layout ─────────────────────────────────────── */
+  --max-width: 1280px;
+  --grid-cols: 12;
+  --grid-gap: 24px;
+  --margin-page: 48px;
+}
+
+/* ─── Reusable utility classes ────────────────────── */
+
+/* Lift on hover */
+.u-lift-sm { transition: all var(--duration-normal) var(--ease-smooth); }
+.u-lift-sm:hover { transform: var(--lift-sm); box-shadow: var(--shadow-md); }
+
+.u-lift-md { transition: all var(--duration-normal) var(--ease-smooth); }
+.u-lift-md:hover { transform: var(--lift-md); box-shadow: var(--shadow-lg); }
+
+/* Press feedback */
+.u-press:active { transform: var(--press-sm); box-shadow: var(--shadow-inset-sm); }
+
+/* Glass panel */
+.u-glass-light {
+  background: var(--glass-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.u-glass-dark {
+  background: var(--glass-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-inv-lg);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(42, 90, 170, 0.20); }
+  100% { box-shadow: 0 0 0 12px rgba(42, 90, 170, 0); }
+}
+
+/* Skeleton/loading shimmer */
+.u-shimmer {
+  background: var(--ink-20);
+  background-image: var(--gradient-shimmer);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

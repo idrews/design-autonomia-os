@@ -1,0 +1,23 @@
+{
+  "project_name": "Design Squad v3.0.0",
+  "project_type": "specialist_agents",
+  "description": "Elite design specialist team - 10 agents covering brand strategy, designops, pricing, logo design, thumbnails, photography, photo editing, and design systems",
+  "entry_point": "design-chief",
+  "agents_directory": "./design/agents",
+  "support_directories": {
+    "tasks": "./design/tasks",
+    "templates": "./design/templates",
+    "checklists": "./design/checklists",
+    "data": "./design/data",
+    "workflows": "./design/workflows"
+  },
+  "independence": true,
+  "independence_note": "100% self-contained system - no database, no external APIs required",
+  "language": "portuguese",
+  "available_languages": [
+    "pt-BR",
+    "en"
+  ],
+  "version": "3.0.0",
+  "last_updated": "2026-02-02"
+}

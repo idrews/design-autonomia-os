@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AUTONOM.IA · Design System v1.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
+  body{font-size:14px;line-height:1.55;min-height:100vh;background-image:radial-gradient(circle at 20% 10%,rgba(10,10,10,0.04),transparent 50%),radial-gradient(circle at 80% 90%,rgba(10,10,10,0.04),transparent 50%)}
+
+  .page{max-width:1280px;margin:0 auto;padding:80px 48px}
+
+  .hero{padding-bottom:48px;border-bottom:1px solid var(--line)}
+  .meta{font-family:var(--font-mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-bottom:24px}
+  h1{font-family:var(--font-display);font-size:88px;letter-spacing:-0.04em;line-height:0.95;margin:0;font-weight:400}
+  h1 em{font-style:italic;color:var(--ink-60)}
+  .lead{margin-top:32px;font-size:18px;line-height:1.55;color:var(--ink-60);max-width:680px}
+  .lead b{color:var(--ink);font-weight:500}
+
+  .grid{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);overflow:hidden;cursor:pointer;text-decoration:none;color:inherit;transition:all var(--duration-normal) var(--ease-smooth);position:relative;perspective:1200px;display:flex;flex-direction:column}
+  .card:hover{box-shadow:var(--shadow-xl);transform:perspective(1200px) rotateX(0.6deg) translateY(-6px);border-color:var(--ink-20)}
+  .card-preview{aspect-ratio:16/9;background:var(--paper-90);position:relative;overflow:hidden;border-bottom:1px solid var(--line);background-image:var(--gradient-surface-light)}
+  .card-body{padding:32px}
+  .card-tag{font-family:var(--font-mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-bottom:12px;display:inline-flex;gap:8px;align-items:center}
+  .card-tag .dot{width:6px;height:6px;border-radius:3px;background:var(--ink)}
+  .card h3{font-family:var(--font-display);font-size:44px;letter-spacing:-0.025em;line-height:1.02;margin:0}
+  .card p{margin-top:12px;font-size:14px;color:var(--ink-60);line-height:1.6}
+  .card-foot{margin-top:24px;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-40);padding-top:18px;border-top:1px solid var(--ink-10)}
+  .card-foot .arrow{font-family:var(--font-mono);font-size:22px;color:var(--ink);transition:transform var(--duration-normal) var(--ease-smooth)}
+  .card:hover .card-foot .arrow{transform:translateX(8px)}
+
+  /* Hero card: Dashboard unified with toggle preview */
+  .dash-card{grid-column:1 / -1}
+  .dash-card .card-preview{aspect-ratio:16/7}
+  .pv{position:absolute;inset:0;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;overflow:hidden}
+  .pv-mono, .pv-color{display:flex;flex-direction:column;gap:8px;position:relative;border-right:1px dashed var(--ink-20)}
+  .pv-color{border-right:none}
+  .pv-tag{position:absolute;top:0;right:0;font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40);padding:3px 8px;border:1px solid var(--ink-20);border-radius:3px;background:var(--white)}
+  .pv-color .pv-tag{color:#2E6FD9;border-color:#2E6FD9;background:#DFE9F8}
+  .pv-bar{height:6px;border-radius:2px;background:var(--ink-20)}
+  .pv-bar.lg{height:12px;width:55%;background:var(--ink)}
+  .pv-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+  .pv-tile{height:50px;border-radius:4px;background:var(--white);box-shadow:var(--shadow-sm);border:1px solid var(--line);padding:7px;display:flex;flex-direction:column;justify-content:space-between}
+  .pv-num{font-family:var(--font-display);font-size:16px;color:var(--ink);letter-spacing:-0.03em;line-height:1}
+  .pv-mini{height:3px;width:60%;background:var(--ink-40);border-radius:2px}
+  .pv-chart{height:54px;background:var(--white);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;margin-top:6px}
+  .pv-chart svg{position:absolute;inset:0;width:100%;height:100%}
+
+  /* Color variant differences */
+  .pv-color .pv-tile:nth-child(1) .pv-num{color:#22A876}
+  .pv-color .pv-tile:nth-child(2) .pv-num{color:#2E6FD9}
+  .pv-color .pv-tile:nth-child(3) .pv-num{color:#DE4C4A}
+  .pv-color .pv-tile:nth-child(4) .pv-num{color:#7E57C2}
+  .pv-color .pv-tile:nth-child(1) .pv-mini{background:#22A876;width:70%}
+  .pv-color .pv-tile:nth-child(2) .pv-mini{background:#2E6FD9;width:50%}
+  .pv-color .pv-tile:nth-child(3) .pv-mini{background:#DE4C4A;width:30%}
+  .pv-color .pv-tile:nth-child(4) .pv-mini{background:#E8A93C;width:60%}
+  .pv-color .badge{position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:#DE4C4A;box-shadow:0 0 10px #DE4C4A}
+
+  .toggle-hint{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-60)}
+  .toggle-hint .k{padding:2px 6px;background:var(--ink);color:var(--paper);border-radius:3px;font-size:10px;letter-spacing:0.05em;text-transform:none}
+  .toggle-hint .gradient{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#22A876 0%,#2E6FD9 50%,#DE4C4A 100%);box-shadow:var(--shadow-sm)}
+
+  /* Side cards (Design System docs + Landing Page) */
+  .specs{margin-top:64px;padding-top:48px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .spec{padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--white);box-shadow:var(--shadow-sm);transition:all var(--duration-normal) var(--ease-smooth)}
+  .spec:hover{box-shadow:var(--shadow-md);transform:var(--lift-sm)}
+  .spec .n{font-family:var(--font-display);font-size:36px;letter-spacing:-0.03em;line-height:1}
+  .spec .l{font-family:var(--font-mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40);margin-top:8px}
+
+  .links{margin-top:48px;display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink-60);border-top:1px solid var(--line);padding-top:32px}
+  .links a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;transition:color var(--duration-fast) var(--ease-smooth)}
+  .links a:hover{color:var(--ink-60)}
+
+  .foot{margin-top:80px;padding-top:32px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-40);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero">
+    <div class="meta">Design System · v1.1 · Mai 2026</div>
+    <h1>Um painel,<br>dois <em>modos visuais.</em></h1>
+    <p class="lead">
+      O dashboard agora carrega <b>Mono</b> e <b>Color</b> num mesmo arquivo. O toggle fica no topo, à esquerda das notificações — alterna toda a paleta de data points em tempo real, com transições suaves. A escolha é salva localmente.
+    </p>
+    <div class="toggle-hint">
+      <span class="gradient"></span>
+      Toggle no topbar · atalho
+      <span class="k">⌘ ⇧ T</span>
+      <span style="color:var(--ink-40)">· persiste local</span>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <a class="card dash-card" href="./Dashboard.html">
+      <div class="card-preview">
+        <div class="pv">
+          <div class="pv-mono">
+            <span class="pv-tag">Mono</span>
+            <div class="pv-bar lg"></div>
+            <div class="pv-bar" style="width:30%"></div>
+            <div class="pv-tiles">
+              <div class="pv-tile"><div class="pv-num">124k</div><div class="pv-mini"></div></div>
+              <div class="pv-tile"><div class="pv-num">18</div><div class="pv-mini" style="width:80%"></div></div>
+              <div class="pv-tile"><div class="pv-num">32%</div><div class="pv-mini" style="width:45%"></div></div>
+              <div class="pv-tile"><div class="pv-num">76</div><div class="pv-mini" style="width:90%"></div></div>
+            </div>
+            <div class="pv-chart">
+              <svg viewBox="0 0 300 54" preserveAspectRatio="none">
+                <path d="M0,42 L40,38 L80,40 L120,28 L160,30 L200,20 L240,14 L280,8 L300,6 L300,54 L0,54 Z" fill="rgba(10,10,10,0.10)"/>
+                <path d="M0,42 L40,38 L80,40 L120,28 L160,30 L200,20 L240,14 L280,8 L300,6" fill="none" stroke="#0A0A0A" stroke-width="1.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="pv-color">
+            <span class="badge"></span>
+            <span class="pv-tag">Color</span>
+            <div class="pv-bar lg"></div>
+            <div class="pv-bar" style="width:30%"></div>
+            <div class="pv-tiles">
+              <div class="pv-tile"><div class="pv-num">124k</div><div class="pv-mini"></div></div>
+              <div class="pv-tile"><div class="pv-num">18</div><div class="pv-mini"></div></div>
+              <div class="pv-tile"><div class="pv-num">32%</div><div class="pv-mini"></div></div>
+              <div class="pv-tile"><div class="pv-num">76</div><div class="pv-mini"></div></div>
+            </div>
+            <div class="pv-chart">
+              <svg viewBox="0 0 300 54" preserveAspectRatio="none">
+                <defs><linearGradient id="px" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E6FD9" stop-opacity="0.30"/><stop offset="100%" stop-color="#2E6FD9" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0,42 L40,38 L80,40 L120,28 L160,30 L200,20 L240,14 L280,8 L300,6 L300,54 L0,54 Z" fill="url(#px)"/>
+                <path d="M0,42 L40,38 L80,40 L120,28 L160,30 L200,20 L240,14 L280,8 L300,6" fill="none" stroke="#2E6FD9" stroke-width="2"/>
+                <circle cx="300" cy="6" r="2.5" fill="#2E6FD9"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag"><span class="dot"></span> Painel operacional · alternável</div>
+        <h3>Painel.</h3>
+        <p>Sidebar com nav, topbar com busca/notificações, 4 KPIs com sparklines, área chart, donut, bars, heatmap, tabela de clientes e funil. <b>24 widgets</b>, 100% SVG inline. Alterne entre Mono e Color sem perder o estado.</p>
+        <div class="card-foot">
+          <span>2 modos · 1 arquivo · ⌘ ⇧ T</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="./AUTONOM.IA Design System.html">
+      <div class="card-preview">
+        <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40)">Docs · v1.1</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:48px;letter-spacing:-0.03em;line-height:0.95">7 seções<br>26 artboards.</div>
+          </div>
+          <div style="display:flex;gap:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-60);flex-wrap:wrap">
+            <span>Color</span><span>·</span><span>Type</span><span>·</span><span>Spacing</span><span>·</span><span>Components</span><span>·</span><span>Brand</span><span>·</span><span>Effects</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag"><span class="dot"></span> Sistema · documentação interativa</div>
+        <h3>Design System.</h3>
+        <p>Todos os tokens, componentes e efeitos catalogados num canvas estilo Figma — com pan/zoom, drag-reorder e foco fullscreen.</p>
+        <div class="card-foot">
+          <span>Foundations · Effects</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="./Landing Page.html">
+      <div class="card-preview">
+        <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-40)">Marketing · pt-BR</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:42px;letter-spacing:-0.03em;line-height:0.95">Aceleração<br><em style="font-style:italic;color:var(--ink-60)">estratégica.</em></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div style="height:1px;flex:1;background:var(--ink-20)"></div>
+            <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40)">08 seções</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag"><span class="dot"></span> Marketing · LP completa</div>
+        <h3>Landing.</h3>
+        <p>Página de diagnóstico — hero, depoimentos, método, FAQ. Refatorada para consumir <b>tokens.css</b> + efeitos completos.</p>
+        <div class="card-foot">
+          <span>Glass nav · 3D testimonials</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="specs">
+    <div class="spec"><div class="n">2</div><div class="l">Modos visuais</div></div>
+    <div class="spec"><div class="n">82</div><div class="l">CSS variables</div></div>
+    <div class="spec"><div class="n">24</div><div class="l">Widgets painel</div></div>
+    <div class="spec"><div class="n">06</div><div class="l">Tipos de chart</div></div>
+  </div>
+
+  <div class="links">
+    <span>Arquivos:</span>
+    <a href="./Dashboard.html">→ Dashboard (Mono + Color)</a>
+    <a href="./AUTONOM.IA Design System.html">→ Design System docs</a>
+    <a href="./Landing Page.html">→ Landing Page</a>
+    <a href="./tokens.css">→ tokens.css</a>
+    <a href="./README.md">→ README</a>
+  </div>
+
+  <div class="foot">
+    <span>Autonom.IA · Internal OS</span>
+    <span>Mai · 2026</span>
+    <span>v1.1</span>
+  </div>
+
+</div>
+</body>
+</html>

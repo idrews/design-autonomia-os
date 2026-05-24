@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AUTONOM.IA · Diagnóstico de Aceleração Estratégica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  /* Legacy aliases — point to canonical tokens in tokens.css */
+  :root{
+    --serif: var(--font-display);
+    --sans: var(--font-body);
+    --mono: var(--font-mono);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  body{font-size:16px;line-height:1.55}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-0.02em;line-height:1.02}
+  p{margin:0}
+  a{color:inherit}
+  ::selection{background:var(--ink);color:var(--paper)}
+
+  .container{max-width:1280px;margin:0 auto;padding:0 48px}
+  .rule-top{border-top:1px solid var(--ink)}
+  .rule-bot{border-bottom:1px solid var(--ink)}
+  .hair-top{border-top:1px solid var(--line)}
+  .hair-bot{border-bottom:1px solid var(--line)}
+
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-40)}
+  .label-ink{color:var(--ink)}
+  .label-paper{color:var(--ink-20)}
+
+  /* Qualifier bar — with subtle inner highlight */
+  .qualifier{background:var(--ink);background-image:var(--gradient-ink-deep);color:var(--paper);padding:12px 0;font-family:var(--mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;text-align:center;position:relative;box-shadow:var(--shadow-inv-sm)}
+  .qualifier::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.10),transparent)}
+
+  /* Top nav — sticky glass */
+  .nav-wrap{position:sticky;top:0;z-index:30;background:var(--glass-light);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);transition:all var(--duration-normal) var(--ease-smooth)}
+  .nav{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+  .brand{font-family:var(--serif);font-size:24px;letter-spacing:-0.03em;transition:transform var(--duration-normal) var(--ease-smooth)}
+  .brand:hover{transform:scale(1.02)}
+  .brand .ia{font-family:var(--mono);font-size:19px;font-weight:500;letter-spacing:0}
+  .nav-links{display:flex;gap:32px;font-size:13px;color:var(--ink-60)}
+  .nav-links span{cursor:pointer;padding:4px 0;border-bottom:1px solid transparent;transition:all var(--duration-fast) var(--ease-smooth)}
+  .nav-links span:hover{color:var(--ink);border-bottom-color:var(--ink-40)}
+  .nav-cta{font-size:13px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;transition:all var(--duration-fast) var(--ease-smooth)}
+  .nav-cta:hover{text-decoration-thickness:2px;text-underline-offset:6px}
+
+  /* Hero */
+  .hero{padding:56px 0 96px;border-top:1px solid var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+  .hero-meta{display:flex;flex-direction:column;gap:28px}
+  .hero-meta .num{font-family:var(--serif);font-size:56px;line-height:0.92;letter-spacing:-0.04em}
+  .hero-meta .num sup{font-family:var(--mono);font-size:14px;font-weight:500;vertical-align:top;color:var(--ink-40);letter-spacing:0.1em;margin-left:6px;top:0.4em;position:relative}
+  .hero-meta .caption{font-size:13px;color:var(--ink-60);line-height:1.55;max-width:280px}
+  .hero-h1{font-size:84px;line-height:0.96;letter-spacing:-0.035em}
+  .hero-h1 em{font-style:italic;color:var(--ink-60)}
+  .hero-sub{margin-top:28px;font-size:18px;line-height:1.5;color:var(--ink-60);max-width:620px}
+  .hero-sub b{color:var(--ink);font-weight:500}
+
+  /* Video — with depth and 3D tilt on hover */
+  .video{margin-top:56px;background:var(--ink);background-image:var(--gradient-ink-deep);aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--radius-md);box-shadow:var(--shadow-xl);cursor:pointer;transition:all var(--duration-slow) var(--ease-smooth);perspective:1200px;transform-style:preserve-3d}
+  .video:hover{transform:perspective(1200px) rotateX(1deg) rotateY(-1deg) translateY(-4px);box-shadow:0 24px 48px rgba(10,10,10,0.25), 0 12px 24px rgba(10,10,10,0.18)}
+  .video::before{content:"";position:absolute;inset:0;background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 80px),
+    radial-gradient(ellipse at 30% 20%,rgba(245,243,238,.12),transparent 60%);transition:opacity var(--duration-slow) var(--ease-smooth)}
+  .video:hover::before{opacity:0.7}
+  .play{position:relative;width:96px;height:96px;border-radius:50%;border:1px solid var(--paper);display:flex;align-items:center;justify-content:center;color:var(--paper);cursor:pointer;background:rgba(245,243,238,0.04);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:all var(--duration-normal) var(--ease-elastic);box-shadow:0 8px 24px rgba(0,0,0,0.30)}
+  .play:hover{background:rgba(245,243,238,0.18);transform:scale(1.08);box-shadow:0 16px 40px rgba(0,0,0,0.40), 0 0 0 8px rgba(245,243,238,0.06)}
+  .play:active{transform:scale(0.96)}
+  .play svg{margin-left:6px}
+  .video-meta{position:absolute;top:20px;left:24px;color:var(--ink-20);font-family:var(--mono);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;display:flex;gap:18px}
+  .video-meta .rec{color:var(--paper);display:inline-flex;align-items:center;gap:8px}
+  .video-meta .rec::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--paper);display:inline-block}
+  .video-title{position:absolute;bottom:24px;left:24px;right:24px;color:var(--paper);font-family:var(--serif);font-size:26px;letter-spacing:-0.02em}
+  .video-dur{position:absolute;bottom:24px;right:24px;color:var(--ink-20);font-family:var(--mono);font-size:11px;letter-spacing:0.1em}
+
+  /* Big primary button — with depth, lift on hover, press feedback */
+  .btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);padding:22px 32px;font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0.02em;border:1px solid var(--ink);border-radius:var(--radius-md);cursor:pointer;text-decoration:none;box-shadow:var(--shadow-md);transition:all var(--duration-normal) var(--ease-smooth);position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.06),transparent 40%);pointer-events:none;opacity:1;transition:opacity var(--duration-normal) var(--ease-smooth)}
+  .btn:hover{background:var(--ink-80);box-shadow:var(--shadow-lg);transform:var(--lift-md)}
+  .btn:active{box-shadow:var(--shadow-inset-sm);transform:var(--press-sm);transition-duration:var(--duration-fast)}
+  .btn .arrow{font-family:var(--mono);font-size:16px;transition:transform var(--duration-normal) var(--ease-smooth)}
+  .btn:hover .arrow{transform:translateX(4px)}
+  .btn-inv{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:var(--shadow-inv-md)}
+  .btn-inv::after{background:linear-gradient(180deg,rgba(0,0,0,0.04),transparent 40%)}
+  .btn-inv:hover{background:var(--white);color:var(--ink);box-shadow:var(--shadow-inv-lg);transform:var(--lift-md)}
+
+  .cta-row{margin-top:48px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+  .cta-note{font-size:12px;color:var(--ink-40);max-width:260px;line-height:1.45}
+
+  /* Section header pattern */
+  .sec{padding:120px 0;border-top:1px solid var(--ink-10)}
+  .sec-dark{background:var(--ink);color:var(--paper);border-top:1px solid var(--ink)}
+  .sec-head{display:grid;grid-template-columns:1fr 2fr;gap:56px;margin-bottom:64px;align-items:end}
+  .sec-head h2{font-size:64px;letter-spacing:-0.03em;line-height:1}
+  .sec-dark .sec-head h2{color:var(--paper)}
+  .sec-kicker{display:flex;flex-direction:column;gap:8px}
+  .sec-num{font-family:var(--serif);font-size:72px;line-height:1;letter-spacing:-0.04em;color:var(--ink);margin-bottom:8px}
+  .sec-dark .sec-num{color:var(--paper)}
+
+  /* Stake */
+  .stake-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stake-grid.dark{border-color:var(--ink-60)}
+  .stake-item{padding:40px 40px;border-right:1px solid var(--line)}
+  .stake-grid.dark .stake-item{border-color:var(--ink-60)}
+  .stake-item:last-child{border-right:none}
+  .stake-item h3{font-size:32px;letter-spacing:-0.02em;margin-bottom:16px;line-height:1.1}
+  .stake-item p{color:var(--ink-20);font-size:15px;line-height:1.55}
+
+  /* Testimonials — lift on hover with subtle 3D */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+  .test{padding:48px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:28px;min-height:420px;position:relative;background:var(--white);background-image:var(--gradient-surface-light);transition:all var(--duration-normal) var(--ease-smooth);cursor:pointer;perspective:1200px}
+  .test:hover{box-shadow:var(--shadow-xl);transform:translateY(-8px) perspective(1200px) rotateX(0.5deg);z-index:2;border-color:var(--ink-20)}
+  .test:last-child{border-right:none}
+  .test .quote{font-family:var(--serif);font-size:26px;line-height:1.25;letter-spacing:-0.015em;flex:1}
+  .test .quote::before{content:"“";font-family:var(--serif);font-size:72px;line-height:0.5;color:var(--ink-20);display:block;margin-bottom:16px;height:32px}
+  .test-meta{padding-top:20px;border-top:1px solid var(--ink-10);display:flex;flex-direction:column;gap:4px}
+  .test-name{font-size:14px;font-weight:500}
+  .test-role{font-size:12px;color:var(--ink-60)}
+  .test-metrics{display:flex;gap:24px;padding-top:16px;border-top:1px dashed var(--ink-10)}
+  .test-metric{font-family:var(--mono);font-size:11px;color:var(--ink-60);letter-spacing:0.05em}
+  .test-metric b{display:block;font-family:var(--serif);font-size:28px;font-weight:400;color:var(--ink);letter-spacing:-0.03em;margin-bottom:2px}
+
+  /* Transformation — lift cards */
+  .trans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .trans-item{padding:40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);min-height:280px;display:flex;flex-direction:column;gap:16px;transition:all var(--duration-normal) var(--ease-smooth);position:relative}
+  .trans-item:hover{background:var(--paper);box-shadow:var(--shadow-md);transform:var(--lift-sm);z-index:2}
+  .trans-item .tn{font-family:var(--mono);font-size:11px;color:var(--ink-40);letter-spacing:0.15em;text-transform:uppercase}
+  .trans-item h3{font-size:24px;letter-spacing:-0.015em;line-height:1.2}
+  .trans-item p{font-size:14px;color:var(--ink-60);line-height:1.55}
+
+  /* Leaders strip */
+  .leaders{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:40px}
+  .leader{aspect-ratio:3/4;background:repeating-linear-gradient(135deg,var(--ink-10) 0 1px,transparent 1px 8px),var(--paper-90);border:1px solid var(--line);display:flex;align-items:flex-end;padding:12px;color:var(--ink-60);font-family:var(--mono);font-size:10px;letter-spacing:0.05em}
+
+  /* Method — steps with depth and shimmer on hover */
+  .method-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink-60);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-xl)}
+  .step{background:var(--ink);background-image:var(--gradient-ink-deep);color:var(--paper);padding:48px 40px;display:flex;flex-direction:column;gap:24px;min-height:380px;position:relative;overflow:hidden;transition:all var(--duration-slow) var(--ease-smooth);cursor:pointer}
+  .step::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(245,243,238,0.06),transparent);transition:left var(--duration-glacial) var(--ease-smooth);pointer-events:none}
+  .step:hover{background-image:none;background:var(--ink-80);z-index:2}
+  .step:hover::before{left:100%}
+  .step .sn{font-family:var(--serif);font-size:96px;line-height:0.9;letter-spacing:-0.05em;color:var(--paper)}
+  .step .sn .lbl{display:block;font-family:var(--mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-20);margin-top:8px}
+  .step h3{font-size:28px;letter-spacing:-0.015em;color:var(--paper);line-height:1.15}
+  .step p{color:var(--ink-20);font-size:14px;line-height:1.6}
+
+  .method-note{margin-top:56px;padding:32px 40px;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:28px;letter-spacing:-0.015em;line-height:1.25;max-width:820px}
+  .method-note em{color:var(--ink-60);font-style:italic}
+
+  /* About */
+  .about{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+  .about-portrait{aspect-ratio:3/4;background:repeating-linear-gradient(135deg,var(--ink-10) 0 1px,transparent 1px 8px),var(--paper-90);border:1px solid var(--line);display:flex;align-items:flex-end;padding:18px;color:var(--ink-60);font-family:var(--mono);font-size:11px}
+  .about h2{font-size:56px;letter-spacing:-0.025em}
+  .about-bio{margin-top:28px;font-size:16px;line-height:1.65;color:var(--ink-60)}
+  .about-bio b{color:var(--ink);font-weight:500}
+  .logo-row{margin-top:40px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:40px;flex-wrap:wrap;font-family:var(--serif);font-size:22px;color:var(--ink-60);letter-spacing:-0.01em}
+  .logo-row span{position:relative}
+  .logo-row span + span::before{content:"·";position:absolute;left:-24px;color:var(--ink-20)}
+  .bio-facts{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-sm)}
+  .bio-fact{padding:20px;border-right:1px solid var(--line);background:var(--white);transition:all var(--duration-normal) var(--ease-smooth);cursor:default}
+  .bio-fact:hover{background:var(--paper-90);transform:var(--lift-sm)}
+  .bio-fact:last-child{border-right:none}
+  .bio-fact b{display:block;font-family:var(--serif);font-size:36px;letter-spacing:-0.03em;line-height:1}
+  .bio-fact span{font-size:11px;color:var(--ink-60);font-family:var(--mono);letter-spacing:0.1em;text-transform:uppercase;margin-top:8px;display:block}
+
+  /* Ecosystem logos */
+  .ecosystem{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-right:none;border-bottom:none;margin-top:40px}
+  .eco-cell{aspect-ratio:3/2;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:18px;color:var(--ink-40);letter-spacing:-0.01em;transition:all var(--duration-normal) var(--ease-smooth);cursor:pointer}
+  .eco-cell:hover{color:var(--ink);background:var(--paper-90);transform:scale(1.04);z-index:2;box-shadow:var(--shadow-md)}
+
+  /* Diagnosis CTA — atmospheric ink with radial glow */
+  .diag{background:var(--ink);background-image:radial-gradient(ellipse at 50% 0%,rgba(245,243,238,0.08),transparent 50%),var(--gradient-ink-deep);color:var(--paper);padding:120px 0;position:relative;overflow:hidden}
+  .diag::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,243,238,0.20),transparent)}
+  .diag-inner{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+  .diag h2{font-size:72px;letter-spacing:-0.03em;color:var(--paper);line-height:0.98}
+  .diag h2 em{font-style:italic;color:var(--ink-20)}
+  .diag-specs{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink-60)}
+  .diag-spec{padding:20px 0;border-bottom:1px solid var(--ink-60);display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline}
+  .diag-spec .k{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-20)}
+  .diag-spec .v{font-family:var(--serif);font-size:28px;letter-spacing:-0.015em;color:var(--paper)}
+  .diag-spec .v small{font-family:var(--sans);font-size:14px;color:var(--ink-20);margin-left:8px;letter-spacing:0}
+
+  /* FAQ — expandable with motion */
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{padding:32px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:60px 1fr 40px;gap:24px;align-items:start;cursor:pointer;transition:all var(--duration-normal) var(--ease-smooth);padding-left:0}
+  .faq-item:hover{background:var(--paper-90);padding-left:16px;padding-right:16px;border-radius:var(--radius-md)}
+  .faq-toggle{transition:transform var(--duration-normal) var(--ease-elastic)}
+  .faq-item:hover .faq-toggle{transform:rotate(45deg);color:var(--ink)}
+  .faq-item .qn{font-family:var(--mono);font-size:11px;color:var(--ink-40);letter-spacing:0.15em;padding-top:6px}
+  .faq-q{font-family:var(--serif);font-size:32px;letter-spacing:-0.02em;line-height:1.2}
+  .faq-a{grid-column:2;margin-top:18px;font-size:15px;color:var(--ink-60);line-height:1.65;max-width:720px}
+  .faq-toggle{font-family:var(--mono);font-size:18px;text-align:right;color:var(--ink-40);padding-top:4px}
+
+  /* Footer */
+  footer{background:var(--ink);color:var(--ink-20);padding:56px 0 36px;font-family:var(--mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase}
+  .foot-top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:32px;border-bottom:1px solid var(--ink-60)}
+  .foot-brand{font-family:var(--serif);font-size:40px;letter-spacing:-0.03em;text-transform:none;color:var(--paper)}
+  .foot-brand .ia{font-family:var(--mono);font-size:32px;font-weight:500}
+  .foot-bot{padding-top:28px;display:flex;justify-content:space-between;color:var(--ink-40)}
+
+  /* Marquee */
+  .marquee{overflow:hidden;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-90);white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:64px;animation:scroll 60s linear infinite;font-family:var(--serif);font-size:28px;letter-spacing:-0.015em;color:var(--ink-60)}
+  .marquee-track span{display:inline-flex;align-items:center;gap:64px}
+  .marquee-track span::after{content:"✦";color:var(--ink-20);font-size:14px}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Index */
+  .idx{position:fixed;top:50%;right:24px;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--ink-40);text-transform:uppercase;mix-blend-mode:difference;color:var(--paper-80)}
+  .idx a{text-decoration:none;opacity:0.5;transition:opacity .15s}
+  .idx a:hover{opacity:1}
+  @media (max-width:1480px){ .idx{display:none} }
+</style>
+</head>
+<body>
+
+<!-- Qualifier -->
+<div class="qualifier">
+  Exclusivo para executivos e empresários 40+ que desejam estar na vanguarda da IA — sem precisar ser técnico
+</div>
+
+<!-- Nav · sticky glass -->
+<div class="nav-wrap">
+  <div class="container">
+    <div class="nav">
+      <div class="brand">Autonom<span class="ia">.IA</span></div>
+      <div class="nav-links">
+        <span>Método</span>
+        <span>Provas</span>
+        <span>Igor Drews</span>
+        <span>FAQ</span>
+      </div>
+      <a href="#diag" class="nav-cta">Agendar diagnóstico →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Index rail -->
+<nav class="idx">
+  <a href="#hero">01 · Diagnóstico</a>
+  <a href="#stake">02 · O que está em jogo</a>
+  <a href="#proofs">03 · Provas</a>
+  <a href="#transf">04 · Transformação</a>
+  <a href="#method">05 · Método</a>
+  <a href="#igor">06 · Igor Drews</a>
+  <a href="#diag">07 · Agendar</a>
+  <a href="#faq">08 · FAQ</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="container hero">
+  <div class="hero-grid">
+    <div class="hero-meta">
+      <div>
+        <div class="label">Campo · LP 02</div>
+        <div class="num">Abr<sup>26</sup></div>
+        <div class="caption">Ângulo identitário — dirigido ao executivo que sabe que está atrás de uma nova virada e não quer chegar tarde.</div>
+      </div>
+      <div class="hair-top" style="padding-top:20px">
+        <div class="label">Ciclo</div>
+        <div class="num" style="font-size:40px;margin-top:8px">08<sup>mês</sup></div>
+        <div class="caption" style="margin-top:10px">Diagnósticos 1:1 disponíveis por ciclo mensal. 30 minutos, eu e você.</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="label" style="margin-bottom:20px">↳ Headline · identitário</div>
+      <h1 class="hero-h1">
+        O executivo que governa IA<br>
+        nos próximos 10 anos<br>
+        está decidindo <em>isso agora.</em>
+      </h1>
+      <p class="hero-sub">
+        O primeiro passo é um <b>diagnóstico gratuito de 30 minutos</b> onde eu te mostro exatamente onde você está — e por onde começar.
+      </p>
+
+      <!-- Video -->
+      <div class="video">
+        <div class="video-meta">
+          <span class="rec">REC</span>
+          <span>VSL · 01</span>
+          <span>Déjà Vu</span>
+        </div>
+        <button class="play" aria-label="Play VSL">
+          <svg width="28" height="32" viewBox="0 0 28 32" fill="currentColor"><path d="M2 2l24 14L2 30z"/></svg>
+        </button>
+        <div class="video-title">Você já viu esse filme antes.</div>
+        <div class="video-dur">14:22</div>
+      </div>
+
+      <div class="cta-row">
+        <a href="#diag" class="btn">Quero entender onde eu estou nessa revolução <span class="arrow">→</span></a>
+        <div class="cta-note">Diagnóstico 100% gratuito. Sem compromisso. 30 minutos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Governança de IA</span><span>Operação autônoma</span><span>Alavancas executivas</span><span>Aceleração estratégica</span><span>Diagnóstico 1:1</span><span>Decisão com clareza</span>
+    <span>Governança de IA</span><span>Operação autônoma</span><span>Alavancas executivas</span><span>Aceleração estratégica</span><span>Diagnóstico 1:1</span><span>Decisão com clareza</span>
+  </div>
+</div>
+
+<!-- STAKE -->
+<section id="stake" class="sec sec-dark">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">02</div>
+        <div class="label label-paper">O que está em jogo</div>
+      </div>
+      <h2>Vou te mostrar exatamente o que os executivos que lideram essa revolução já estão fazendo — e o que você pode implementar agora pra não ficar pra trás.</h2>
+    </div>
+
+    <div class="stake-grid dark">
+      <div class="stake-item">
+        <div class="label label-paper" style="margin-bottom:16px">A · No diagnóstico</div>
+        <h3>3 a 5 alavancas personalizadas para o seu negócio.</h3>
+        <p>Priorizadas por retorno. Onde cortar custo, onde automatizar, onde escalar receita. Cada uma com clareza de implementação.</p>
+      </div>
+      <div class="stake-item">
+        <div class="label label-paper" style="margin-bottom:16px">B · Em 30 minutos</div>
+        <h3>Você sai com um plano concreto — não com uma apresentação.</h3>
+        <p>Sem slides genéricos. Sem projeto longo. Um mapa cirúrgico da sua operação, construído ao vivo comigo.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <a href="#diag" class="btn btn-inv">Agendar diagnóstico gratuito <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROOFS -->
+<section id="proofs" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">03</div>
+        <div class="label">Provas · Executivos que aplicaram</div>
+      </div>
+      <h2>Os números vieram antes do entusiasmo.</h2>
+    </div>
+
+    <div class="test-grid">
+      <article class="test">
+        <p class="quote">Remodelei o processo de contratação de C-Level em semanas. O que antes levava trimestres, hoje acontece em ciclos.</p>
+        <div class="test-metrics">
+          <div class="test-metric"><b>—</b>horas/mês</div>
+          <div class="test-metric"><b>—</b>impacto</div>
+          <div class="test-metric"><b>—</b>semanas</div>
+        </div>
+        <div class="test-meta">
+          <div class="test-name">Rafael Born</div>
+          <div class="test-role">Fundador · CEO · EnviAgora<br>Maior hub logístico do Brasil</div>
+        </div>
+      </article>
+
+      <article class="test">
+        <p class="quote">Estruturei com IA, em semanas, o que a firma não tinha feito em 30 anos. A segmentação de carteira gerou receita nova no primeiro trimestre.</p>
+        <div class="test-metrics">
+          <div class="test-metric"><b>—</b>receita incr.</div>
+          <div class="test-metric"><b>—</b>horas/mês</div>
+          <div class="test-metric"><b>50</b>pessoas</div>
+        </div>
+        <div class="test-meta">
+          <div class="test-name">Executivo · 60+</div>
+          <div class="test-role">Escritório · Mercado financeiro<br>Sócio-diretor</div>
+        </div>
+      </article>
+
+      <article class="test">
+        <p class="quote">Não foi entusiasmo — foi operação. IA entrou na mesa de planejamento e o tempo de montagem de eventos caiu de forma mensurável.</p>
+        <div class="test-metrics">
+          <div class="test-metric"><b>—</b>eventos</div>
+          <div class="test-metric"><b>—</b>tempo</div>
+          <div class="test-metric"><b>01</b>sindicato</div>
+        </div>
+        <div class="test-meta">
+          <div class="test-name">Presidente · SINDHA</div>
+          <div class="test-role">Maior rede de catering do RS<br>Setor de eventos</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATION -->
+<section id="transf" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">04</div>
+        <div class="label">Transformação · O que muda</div>
+      </div>
+      <h2>Domine IA e redefina o que <em style="font-style:italic;color:var(--ink-60)">relevância</em> significa no seu mercado.</h2>
+    </div>
+
+    <div class="trans">
+      <div class="trans-item">
+        <div class="tn">01 · Autoridade</div>
+        <h3>Lidere a conversa de IA com propriedade.</h3>
+        <p>Você será quem pauta, questiona e direciona a estratégia de IA da empresa — não quem recebe a apresentação pronta.</p>
+      </div>
+      <div class="trans-item">
+        <div class="tn">02 · Insubstituível</div>
+        <h3>Seja o executivo que o mercado não consegue substituir.</h3>
+        <p>Experiência de décadas + fluência em IA. Um perfil raro que nem um jovem de 25 anos nem uma máquina replicam.</p>
+      </div>
+      <div class="trans-item">
+        <div class="tn">03 · Autonomia</div>
+        <h3>Pare de depender do time técnico pra tudo.</h3>
+        <p>Crie seus próprios agentes, analise dados, automatize tarefas — sem pedir permissão pra TI.</p>
+      </div>
+      <div class="trans-item">
+        <div class="tn">04 · Referência</div>
+        <h3>Vire referência no seu setor.</h3>
+        <p>O executivo que domina IA hoje será conselheiro, mentor e voz de autoridade nos próximos 10 anos.</p>
+      </div>
+      <div class="trans-item">
+        <div class="tn">05 · Clareza</div>
+        <h3>Tenha confiança pra decidir sobre IA.</h3>
+        <p>Saiba exatamente o que funciona, o que é hype, onde investir e onde não gastar um centavo.</p>
+      </div>
+      <div class="trans-item">
+        <div class="tn">06 · Legado</div>
+        <h3>Proteja seu legado.</h3>
+        <p>Você não construiu tudo isso pra ser lembrado como o líder que ficou pra trás na maior revolução tecnológica da história.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:56px">
+      <a href="#diag" class="btn">Quero ser o líder que domina IA <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERS -->
+<section class="sec hair-top">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">—</div>
+        <div class="label">Os maiores líderes já estão se movendo</div>
+      </div>
+      <h2>Executivos que decidiram não ficar pra trás já estão liderando a transformação nos seus mercados.</h2>
+    </div>
+
+    <div class="leaders">
+      <div class="leader">↳ exec · 01</div>
+      <div class="leader">↳ exec · 02</div>
+      <div class="leader">↳ exec · 03</div>
+      <div class="leader">↳ exec · 04</div>
+      <div class="leader">↳ exec · 05</div>
+      <div class="leader">↳ exec · 06</div>
+    </div>
+    <div style="margin-top:40px;display:flex;justify-content:space-between;align-items:center">
+      <div class="label">Portraits · B&amp;W · documental</div>
+      <a href="#diag" class="btn">Quero estar na vanguarda da IA <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method" class="sec sec-dark">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">05</div>
+        <div class="label label-paper">O Método</div>
+      </div>
+      <h2>Aceleração Estratégica <em style="font-style:italic;color:var(--ink-20)">AUTONOM.IA.</em></h2>
+    </div>
+
+    <p style="font-family:var(--serif);font-size:28px;line-height:1.3;letter-spacing:-0.015em;color:var(--ink-20);max-width:900px;margin-bottom:56px">
+      Nos últimos 25 anos, liderando operações e navegando cada onda tecnológica, desenvolvi um método que traduz inteligência artificial para a linguagem de quem decide.
+    </p>
+
+    <div class="method-steps">
+      <div class="step">
+        <div class="sn">I.<span class="lbl">Etapa 01</span></div>
+        <h3>Diagnóstico da operação.</h3>
+        <p>Analiso sua estrutura de custos, time e processos. Identifico onde a IA já pode gerar impacto financeiro imediato — sem projeto longo, sem complexidade técnica.</p>
+      </div>
+      <div class="step">
+        <div class="sn">II.<span class="lbl">Etapa 02</span></div>
+        <h3>Mapa de alavancas.</h3>
+        <p>Você recebe de 3 a 5 alavancas priorizadas por retorno. Onde cortar custos, onde automatizar, onde escalar receita. Cada uma com clareza de implementação.</p>
+      </div>
+      <div class="step">
+        <div class="sn">III.<span class="lbl">Etapa 03</span></div>
+        <h3>Plano de implementação autônoma.</h3>
+        <p>Um plano sobre a SUA operação. O que implementar primeiro, em que ordem, com que resultado esperado. Sem depender de dev ou fornecedor externo.</p>
+      </div>
+    </div>
+
+    <div class="method-note">
+      Isso funciona porque eu não sou programador. Não sou cientista de dados. <em>Sou um executivo com 25 anos na linha de frente</em> — que aprendeu a fazer a ponte entre tecnologia e negócio em cada virada de era.
+    </div>
+  </div>
+</section>
+
+<!-- IGOR -->
+<section id="igor" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">06</div>
+        <div class="label">+25 anos na linha de frente</div>
+      </div>
+      <h2>Da digitalização corporativa à inteligência artificial.</h2>
+    </div>
+
+    <div class="about">
+      <div class="about-portrait">↳ Igor Drews · retrato editorial B&amp;W</div>
+      <div>
+        <div class="label" style="margin-bottom:12px">Quem é Igor Drews</div>
+        <h2>Três décadas traduzindo tecnologia para a linguagem de quem decide.</h2>
+        <p class="about-bio">
+          <b>Co-fundador do primeiro escritório da XP Investimentos</b> em 2007. Inovação corporativa no Vale do Silício. <b>CTO na Fleurity.</b> Governança corporativa desde 2004. <b>MBA em IA aplicada a negócios pela Saint Paul.</b>
+        </p>
+        <p class="about-bio" style="margin-top:16px">
+          Primeiro na digitalização. Agora na IA. A ponte entre dois mundos é o trabalho.
+        </p>
+
+        <div class="bio-facts">
+          <div class="bio-fact"><b>25<sup style="font-family:var(--mono);font-size:14px;color:var(--ink-40)">+</sup></b><span>Anos · operação</span></div>
+          <div class="bio-fact"><b>2007</b><span>XP Investimentos</span></div>
+          <div class="bio-fact"><b>04</b><span>Viradas de era</span></div>
+          <div class="bio-fact"><b>01</b><span>Método · AUTONOM.IA</span></div>
+        </div>
+
+        <div class="logo-row">
+          <span>XP Investimentos</span>
+          <span>Vale do Silício</span>
+          <span>Fleurity</span>
+          <span>Saint Paul</span>
+          <span>+</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:88px">
+      <div class="label" style="margin-bottom:20px">Ecossistema · AUTONOM.IA</div>
+      <p style="font-family:var(--serif);font-size:36px;letter-spacing:-0.02em;line-height:1.15;max-width:820px">
+        Empresas e executivos que fazem parte do ecossistema.
+      </p>
+      <div class="ecosystem">
+        <div class="eco-cell">Cliente A</div>
+        <div class="eco-cell">Cliente B</div>
+        <div class="eco-cell">Cliente C</div>
+        <div class="eco-cell">Cliente D</div>
+        <div class="eco-cell">Cliente E</div>
+        <div class="eco-cell">Cliente F</div>
+        <div class="eco-cell">Cliente G</div>
+        <div class="eco-cell">Cliente H</div>
+        <div class="eco-cell">Cliente I</div>
+        <div class="eco-cell">Cliente J</div>
+        <div class="eco-cell">Cliente K</div>
+        <div class="eco-cell">Cliente L</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNOSIS CTA -->
+<section id="diag" class="diag">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:64px">
+      <div class="sec-kicker">
+        <div class="sec-num" style="color:var(--paper)">07</div>
+        <div class="label label-paper">Sobre o diagnóstico</div>
+      </div>
+      <h2>Oito diagnósticos por mês. <em>Um deles pode ser o seu.</em></h2>
+    </div>
+
+    <div class="diag-inner">
+      <div>
+        <p style="font-family:var(--serif);font-size:28px;line-height:1.3;letter-spacing:-0.015em;color:var(--ink-20)">
+          Cada sessão é personalizada, 1:1, comigo. Em 30 minutos você sai com um plano concreto — não com uma apresentação genérica.
+        </p>
+      </div>
+      <div class="diag-specs">
+        <div class="diag-spec">
+          <div class="k">Duração</div>
+          <div class="v">30 minutos <small>· 1:1 comigo</small></div>
+        </div>
+        <div class="diag-spec">
+          <div class="k">Vagas · mês</div>
+          <div class="v">08 <small>· limitado</small></div>
+        </div>
+        <div class="diag-spec">
+          <div class="k">Investimento</div>
+          <div class="v">Gratuito <small>· sem compromisso</small></div>
+        </div>
+        <div class="diag-spec">
+          <div class="k">Você sai com</div>
+          <div class="v">Plano concreto <small>· priorizado</small></div>
+        </div>
+        <div class="diag-spec">
+          <div class="k">Formato</div>
+          <div class="v">Vídeo · 1:1 <small>· pode levar sócio</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px">
+      <a href="#" class="btn btn-inv">Agendar meu diagnóstico <span class="arrow">→</span></a>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-20)">
+        Próximo ciclo · Abr · 03 vagas restantes
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">
+        <div class="sec-num">08</div>
+        <div class="label">FAQ · Perguntas frequentes</div>
+      </div>
+      <h2>Respostas diretas — do jeito que executivo pergunta.</h2>
+    </div>
+
+    <div class="faq">
+      <div class="faq-item open">
+        <div class="qn">01</div>
+        <div>
+          <div class="faq-q">Preciso saber de tecnologia ou programação?</div>
+          <div class="faq-a">Não. A mentoria é feita na linguagem de gestão e negócio. Se você lidera uma operação, você já tem o que precisa.</div>
+        </div>
+        <div class="faq-toggle">−</div>
+      </div>
+      <div class="faq-item open">
+        <div class="qn">02</div>
+        <div>
+          <div class="faq-q">E se eu já tentei curso de IA e abandonei?</div>
+          <div class="faq-a">Normal. 95% dos cursos de IA são feitos por técnicos, pra técnicos. Aqui é um executivo traduzindo IA pra executivo. Prático, personalizado, construído em cima dos SEUS problemas.</div>
+        </div>
+        <div class="faq-toggle">−</div>
+      </div>
+      <div class="faq-item open">
+        <div class="qn">03</div>
+        <div>
+          <div class="faq-q">Isso não é moda passageira?</div>
+          <div class="faq-a">Em 2001 também chamavam a internet de moda. Quem esperou, perdeu. A IA está no mesmo ponto — com a diferença de que agora a mudança leva meses, não anos.</div>
+        </div>
+        <div class="faq-toggle">−</div>
+      </div>
+      <div class="faq-item open">
+        <div class="qn">04</div>
+        <div>
+          <div class="faq-q">Posso levar meu sócio ou diretor pro diagnóstico?</div>
+          <div class="faq-a">Sim. Quanto mais pessoas do núcleo decisor entenderem onde a IA encaixa, melhor a implementação.</div>
+        </div>
+        <div class="faq-toggle">−</div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;display:flex;justify-content:center">
+      <a href="#diag" class="btn">Agendar meu diagnóstico gratuito <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">Autonom<span class="ia">.IA</span></div>
+      <div style="text-align:right;color:var(--ink-20)">
+        Método de Aceleração Estratégica<br>
+        <span style="color:var(--ink-40)">Igor Drews · 2026</span>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© AUTONOM.IA · Todos os direitos reservados</span>
+      <span>Política de privacidade · Termos</span>
+      <span>contato@autonom.ia</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const answer = item.querySelector('.faq-a');
+      const toggle = item.querySelector('.faq-toggle');
+      const open = item.classList.toggle('open');
+      answer.style.display = open ? 'block' : 'none';
+      toggle.textContent = open ? '−' : '+';
+    });
+  });
+</script>
+
+</body>
+</html>
